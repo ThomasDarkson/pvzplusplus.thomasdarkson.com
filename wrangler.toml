@@ -1,0 +1,7 @@
+name = "pvzplusplus"
+compatibility_date = "2025-01-01"
+
+routes = [{ pattern = "pvzplusplus.thomasdarkson.com", custom_domain = true }]
+
+[assets]
+directory = "./public"

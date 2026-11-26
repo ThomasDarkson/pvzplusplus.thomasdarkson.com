@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plants vs. Zombies++</title>
+  <link rel="icon" type="image/x-icon" href="https://thomasdarkson.com/pvzpp/shit_logo.ico">
+
+  <link rel="stylesheet" href="https://unpkg.com/xp.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      font-size: 13px;
+      color: #222;
+      -webkit-font-smoothing: none;
+    }
+
+    body,
+    body *:not(code) {
+      font-family: "Tahoma", "Pixelated MS Sans Serif", Arial, sans-serif !important;
+    }
+
+    a {
+      color: #245b9e;
+    }
+
+    code {
+      font-family: Consolas, "Lucida Console", "Courier New", monospace;
+      font-size: 1em;
+      padding: 1px 4px;
+      background: #fff;
+      border: 1px solid #aca899;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: auto;
+    }
+
+    .toolbar,
+    .main-window > .window-body {
+      zoom: 1.5;
+    }
+
+    .main-window {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+    }
+
+    .main-window > .title-bar {
+      flex-shrink: 0;
+      border-radius: 0;
+    }
+
+    .main-window > .window-body {
+      flex: 1;
+      min-height: 0;
+      margin: 0;
+      padding: 0;
+      overflow-y: auto;
+      scroll-behavior: smooth;
+      background: #ece9d8;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+      justify-content: flex-start;
+      gap: 2px;
+      padding: 2px 4px;
+      background: #ece9d8;
+      border-bottom: 1px solid #aaa;
+    }
+
+    .toolbar a {
+      padding: 4px 8px;
+      color: #222;
+      text-decoration: none;
+      border: 1px solid transparent;
+    }
+
+    .toolbar a:hover {
+      background: #dce8f8;
+      border: 1px solid #7da2ce;
+    }
+
+    .hero {
+      padding: 28px 20px;
+      text-align: center;
+      background: linear-gradient(#669c42, #3e762e);
+      color: white;
+      border-bottom: 2px solid #315b25;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: 34px;
+      text-shadow: 2px 2px #315b25;
+    }
+
+    .logo {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: min(500px, 100%);
+      max-height: 220px;
+      margin: 0 auto;
+    }
+
+    .hero p {
+      margin: 8px 0 0;
+      font-size: 14px;
+    }
+
+    .content {
+      width: min(900px, 100%);
+      margin: 0 auto;
+      padding: 18px;
+    }
+
+    section {
+      margin-bottom: 25px;
+      scroll-margin-top: 12px;
+    }
+
+    section:last-child {
+      margin-bottom: 0;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      padding-bottom: 6px;
+      font-size: 19px;
+      color: #37652d;
+      border-bottom: 1px solid #aaa;
+    }
+
+    h3 {
+      margin: 0 0 6px;
+      font-size: 14px;
+      color: #315b25;
+    }
+
+    p {
+      line-height: 1.55;
+    }
+
+    .download {
+      margin-bottom: 25px;
+      padding: 18px;
+      text-align: center;
+      background: #e5edda;
+      border: 1px solid #8ba47b;
+    }
+
+    .download h2 {
+      border: none;
+      margin-bottom: 5px;
+    }
+
+    .download p {
+      margin: 8px 0 15px;
+    }
+
+    .download-buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .download-buttons button {
+      min-width: 125px;
+      font-weight: bold;
+    }
+
+    .requirements {
+      margin-top: 15px;
+      padding: 10px;
+      text-align: left;
+      background: #f8f6ed;
+      border: 1px solid #c5c0ad;
+    }
+
+    .requirements ul {
+      margin: 0;
+      padding-left: 22px;
+      line-height: 1.7;
+    }
+
+    .requirements p {
+      margin: 6px 0 0;
+    }
+
+    .notice {
+      margin-top: 15px;
+      padding: 10px;
+      text-align: left;
+      background: #fff6d8;
+      border: 1px solid #c6a957;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+    }
+
+    .feature {
+      padding: 12px;
+      background: #f8f6ed;
+      border: 1px solid #c5c0ad;
+    }
+
+    .feature p {
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    .achievements {
+      margin-top: 10px;
+    }
+
+    .achievements summary {
+      cursor: pointer;
+      font-weight: bold;
+      color: #245b9e;
+    }
+
+    .achievements h4 {
+      margin: 12px 0 2px;
+      font-size: 13px;
+      color: #315b25;
+    }
+
+    .achievements p {
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .shots {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .shots img {
+      display: block;
+      width: 100%;
+      max-width: 520px;
+      height: auto;
+      margin: 0 auto;
+      border: 1px solid #aca899;
+    }
+
+    .steps {
+      padding-left: 22px;
+      line-height: 1.8;
+    }
+
+    .credits {
+      line-height: 1.8;
+    }
+
+    .footer {
+      padding: 12px;
+      text-align: center;
+      background: #e8e4d4;
+      border-top: 1px solid #aaa;
+      color: #555;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 27px;
+      }
+
+      .content {
+        padding: 12px;
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .gallery {
+      width: min(760px, 96vw);
+      max-width: none;
+      max-height: none;
+      padding: 0 0 3px;
+      border: none;
+    }
+
+    .gallery:not([open]) {
+      display: none;
+    }
+
+    .gallery::backdrop {
+      background: rgba(0, 0, 0, 0.65);
+    }
+
+    .gallery .window-body {
+      text-align: center;
+    }
+
+    .zoom-view {
+      display: flex;
+      justify-content: center;
+      cursor: zoom-in;
+      user-select: none;
+    }
+
+    .zoom-view.zoomed {
+      cursor: zoom-out;
+    }
+
+    .gallery img {
+      display: block;
+      max-width: none;
+      -webkit-user-drag: none;
+    }
+
+    .zoom-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .zoom-bar span {
+      min-width: 48px;
+      text-align: center;
+    }
+
+    .gallery-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="window main-window">
+
+    <div class="title-bar">
+      <div class="title-bar-text">
+        Plants vs. Zombies++
+      </div>
+
+      <div class="title-bar-controls">
+        <button aria-label="Minimize"></button>
+        <button aria-label="Maximize"></button>
+        <button aria-label="Close" onclick="window.open('https://thomasdarkson.com', '_blank', 'noopener')"></button>
+      </div>
+    </div>
+
+    <nav class="toolbar">
+      <a href="https://thomasdarkson.com">&larr; thomasdarkson.com</a>
+      <a href="#about">About</a>
+      <a href="#features">Features</a>
+      <a href="#installation">Installation</a>
+      <a href="#versions">Versions</a>
+      <a href="#credits">Credits</a>
+      <a href="https://github.com/ThomasDarkson/PvZPlusPlus">GitHub</a>
+    </nav>
+
+    <div class="window-body">
+
+      <header class="hero">
+        <h1>
+          <img class="logo" src="https://thomasdarkson.com/pvzpp/shit_logo.png" alt="Plants vs. Zombies++">
+        </h1>
+        <p>A mod of Plants vs. Zombies GOTY Edition, with new features and fixes</p>
+      </header>
+
+      <main class="content">
+
+        <section>
+          <h2>Disclaimer</h2>
+
+          <p>
+            PvZ++'s own code is licensed under the Apache 2.0 license. The license does not cover any game assets.
+          </p>
+
+          <p>
+            <strong>This is a fan project. It is not affiliated with or endorsed by PopCap Games or EA.</strong>
+          </p>
+
+          <p>
+            PvZ++ doesn't redistribute assets from the GOTY Edition. 
+            However, it <strong>does include some assets from the console editions</strong>, mainly from the PS3 version, plus the cage from the Nintendo DS version for Zombie Trap, and the zombie eating the Xbox 360 gamepad image for the VS Mode from the Xbox 360 version.
+            <br><br>
+            These are needed for features like widescreen, VS Mode and Co-op. 
+            <strong>These assets belong to EA and PopCap Games.</strong> If you are a rights holder and want them removed, please <a href="mailto:thomasdarkson786@gmail.com">contact me</a> and I'll take down the project and cease development.
+          </p>
+        </section>
+
+        <div class="download">
+          <h2>Download Plants vs. Zombies++</h2>
+
+          <div class="download-buttons">
+            <a href="https://github.com/ThomasDarkson/PvZPlusPlus/releases/download/1.0.0/PvZ++1.0.0.zip">
+              <button>Download</button>
+            </a>
+
+            <a href="https://github.com/ThomasDarkson/PvZPlusPlus">
+              <button>Source Code</button>
+            </a>
+          </div>
+
+          <div class="requirements">
+            <h3>Requirements</h3>
+            <ul>
+              <li>Windows 10 x64 or Windows 11</li>
+              <li>Any GPU that supports DirectX 11</li>
+              <li>
+                <strong>Legal copy of
+                <a href="https://store.steampowered.com/app/3590/Plants_vs_Zombies_GOTY_Edition/" target="_blank" rel="noopener">Plants vs. Zombies GOTY Edition</a>
+                on Steam</strong>
+              </li>
+            </ul>
+            <p>Linux support will be added at a later date.</p>
+          </div>
+
+          <div class="notice">
+            <strong>Important:</strong>
+            You must own Plants vs. Zombies GOTY Edition on Steam.
+            Other editions are not supported. The game will ask for
+            your <code>main.pak</code> file the first time you launch it.
+          </div>
+        </div>
+
+        <section id="about">
+          <h2>About</h2>
+
+          <p>
+            Plants vs. Zombies++ is a fork of
+            <a href="https://github.com/InLiothixi/stabledecompile">
+              stabledecompile
+            </a>,
+            aimed to make modding Plants vs. Zombies easier with Just-in-Time compiling.
+          </p>
+
+          <p>
+            Basically, you can edit the source code of the game without having to install any C++ building tools, the code is compiled when you start the game. 
+          </p>
+
+          <p>
+            The game also is not dependent on <code>.pak</code> files, so you can edit the assets without extracting and repacking .pak files.  
+          </p>
+        </section>
+
+        <section id="features">
+          <h2>Features</h2>
+
+          <div class="features">
+
+            <div class="feature">
+              <h3>Full Widescreen</h3>
+              <p>PvZ++ supports full sidescreen for all screens.</p>
+              <div class="shots">
+                <a href="https://thomasdarkson.com/pvzpp/widescreen/1.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzpp/widescreen/1.png" alt="Full Widescreen screenshot 1" loading="lazy"></a>
+                <a href="https://thomasdarkson.com/pvzpp/widescreen/2.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzpp/widescreen/2.png" alt="Full Widescreen screenshot 2" loading="lazy"></a>
+              </div>
+            </div>
+
+            <div class="feature">
+              <h3>VS and Co-op</h3>
+              <p>
+                The original VS and Co-op experiences are added from the console editions.<br>One player uses the mouse and the other uses a keyboard.
+              </p>
+              <div class="shots">
+                <a href="https://thomasdarkson.com/pvzpp/vs/2.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzpp/vs/2.png" alt="VS and Co-op screenshot 1" loading="lazy"></a>
+                <a href="https://thomasdarkson.com/pvzpp/vs/3.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzpp/vs/3.png" alt="VS and Co-op screenshot 2" loading="lazy"></a>
+                <a href="https://thomasdarkson.com/pvzpp/vs/1.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzpp/vs/1.png" alt="VS and Co-op screenshot 3" loading="lazy"></a>
+                <a href="https://thomasdarkson.com/pvzpp/coop/1.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzpp/coop/1.png" alt="VS and Co-op screenshot 4" loading="lazy"></a>
+                <a href="https://thomasdarkson.com/pvzpp/coop/2.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzpp/coop/2.png" alt="VS and Co-op screenshot 5" loading="lazy"></a>
+                <a href="https://thomasdarkson.com/pvzpp/coop/3.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzpp/coop/3.png" alt="VS and Co-op screenshot 6" loading="lazy"></a>
+              </div>
+            </div>
+
+            <div class="feature">
+              <h3>Extra Mini-games</h3>
+              <p>
+                Heavy Weapon from Xbox 360 / PS3 and Zombie Trap from Nintendo DS are added.
+              </p>
+              <div class="shots">
+                <a href="https://thomasdarkson.com/pvzpp/minigames/heavy_weapon.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzpp/minigames/heavy_weapon.png" alt="Extra Mini-games screenshot 1" loading="lazy"></a>
+                <a href="https://thomasdarkson.com/pvzpp/minigames/trap.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzpp/minigames/trap.png" alt="Extra Mini-games screenshot 2" loading="lazy"></a>
+              </div>
+            </div>
+
+            <div class="feature">
+              <h3>Full GOTY Support</h3>
+              <p>Full support for Zombatar and GOTY achievements.</p>
+              <div class="shots">
+                <a href="https://thomasdarkson.com/pvzpp/zombatar.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzpp/zombatar.png" alt="Full GOTY Support screenshot 1" loading="lazy"></a>
+              </div>
+            </div>
+
+            <div class="feature">
+              <h3>More Achievements</h3>
+              <p>50 additional achievements are added from various platforms, bringing the total to <strong>71</strong>.</p>
+
+              <details class="achievements">
+                <summary>Show all 50 added achievements</summary>
+
+                <h4>iOS and Android (27)</h4>
+                <p>20 Below Zero, Blind Faith, Chilli Free, Chill Out, Diamond Beghouler, Enlightened, Flower Power, Gotcha!, Greenfingers, I, Win, Last Mown Standing, Lawn Mower Man, Lucky Spin, Melon-y Lane, Monster Mash, Peking Express, Pool's Closed, Pyromaniac, Second Life, Shooting Star, Smashing!, Sol Invictus, Sproing! Sproing!, Still Standing, The Stuff of Legends, Wall-Not Attack, Where the Sun Don't Shine</p>
+
+                <h4>Mobile and console (2)</h4>
+                <p>Alive and Planting, Defcorn 5</p>
+
+                <h4>Xbox 360 / PlayStation (7)</h4>
+                <p>Close Shave, Crash of the Titan, Nom Nom Nom, Shopaholic, Soil Your Plants, ZFF's 4 Evr, Versus vs. Versus</p>
+
+                <h4>Nintendo DS / DSiWare (5)</h4>
+                <p>Book Learner, Nebulaphile, Photosensitive, Think Hard, Tough Beans</p>
+
+                <h4>Android, version 0.1.75 (1)</h4>
+                <p>Future Star</p>
+
+                <h4>Endless Edition, China (8)</h4>
+                <p>Purple Card Master 1, Purple Card Master 2, Purple Card Master 3, Purple Card Master 4, Purple Card Master 5, Purple Card Master 6, Purple Card Master 7, Purple Card Master 8</p>
+              </details>
+            </div>
+
+            <div class="feature">
+              <h3>Level Selector</h3>
+              <p>A level selector is added, so you can replay any level any time.</p>
+              <div class="shots">
+                <a href="https://thomasdarkson.com/pvzpp/level_selector.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzpp/level_selector.png" alt="Level Selector screenshot 1" loading="lazy"></a>
+              </div>
+            </div>
+
+            <div class="feature">
+              <h3>Graphics Options</h3>
+              <p>
+                Higher render resolutions (up to 8K), a sharpness slider and FPS limits up to 360.
+                <br>The game still uses the original game's low resolution artwork, <strong>so the quality is limited</strong>.
+              </p>
+              <div class="shots">
+                <a href="https://thomasdarkson.com/pvzpp/options.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzpp/options.png" alt="Graphics Options screenshot 1" loading="lazy"></a>
+              </div>
+            </div>
+
+            <div class="feature">
+              <h3>Extended Almanac</h3>
+              <div>
+                The Suburban Almanac now shows:
+                <ul>
+                  <li>Plants' and zombies' health</li>
+                  <li>Their special ability</li>
+                  <li>Their range</li>
+                </ul>
+              </div>
+              <div class="shots">
+                <a href="https://thomasdarkson.com/pvzpp/almanac/1.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzpp/almanac/1.png" alt="Extended Almanac screenshot 1" loading="lazy"></a>
+                <a href="https://thomasdarkson.com/pvzpp/almanac/2.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzpp/almanac/2.png" alt="Extended Almanac screenshot 2" loading="lazy"></a>
+              </div>
+            </div>
+
+            <div class="feature">
+              <h3>Easier Modding</h3>
+              <p>
+                The game's code is compiled at startup. This means you can edit the game's code<br>without rebuilding the whole game or needing to install C++ building tools.<br>The game uses C++, and the C++ standard is raised to C++23.
+              </p>
+            </div>
+
+          </div>
+        </section>
+
+        <section id="installation">
+          <h2>Installation</h2>
+
+          <ol class="steps">
+            <li>
+              <a href="https://github.com/ThomasDarkson/PvZPlusPlus/releases/download/1.0.0/PvZ++1.0.0.zip">
+                Download
+              </a>
+              the latest release.
+            </li>
+            <li>Extract the ZIP file anywhere.</li>
+            <li>Run <code>PvZ++.exe</code>.</li>
+            <li>
+              When prompted, select <code>main.pak</code>
+              from your Steam GOTY installation.<br>
+              
+              The <code>main.pak</code> is usually located at <code>C:\Program Files (x86)\Steam\steamapps\common\Plants Vs Zombies\main.pak</code>.
+            </li>
+            <li>Wait for the game to compile, then play.</li>
+          </ol>
+        </section>
+
+        <section id="versions">
+          <h2>All Versions</h2>
+
+          <ul class="steps">
+            <li>
+              <strong>1.0.0</strong> (latest) —
+              <a href="https://github.com/ThomasDarkson/PvZPlusPlus/releases/download/1.0.0/PvZ++1.0.0.zip">Download ZIP</a> ·
+              <a href="https://github.com/ThomasDarkson/PvZPlusPlus/releases/tag/1.0.0">Release page</a>
+            </li>
+          </ul>
+        </section>
+
+        <section id="credits">
+          <h2>Credits</h2>
+
+          <div class="credits">
+            <strong>
+              <a href="https://thomasdarkson.com">Thomas Darkson</a>
+            </strong>
+            — Creator of PvZ++<br>
+
+            <strong>
+              <a href="https://github.com/InLiothixi">InLiothixi</a>
+            </strong>
+            — Made stabledecompile, PvZ++ wouldn't be possible without it<br>
+
+            <strong>
+              <a href="https://www.ea.com/ea-studios/popcap">PopCap Games</a>
+            </strong>
+            — Made Plants vs. Zombies. The game's code and assets belong to EA and PopCap Games.<br>
+
+            <strong>
+              <a href="https://github.com/HenryJk/PvZWidescreen">
+                PvZWidescreen
+              </a>
+            </strong>
+            — Some of the widescreen assets were taken from this mod
+          </div>
+        </section>
+
+      </main>
+
+    </div>
+  </div>
+
+  <dialog class="window gallery" id="gallery">
+    <div class="title-bar">
+      <div class="title-bar-text" id="gallery-title"></div>
+      <div class="title-bar-controls">
+        <button type="button" aria-label="Close" id="gallery-close"></button>
+      </div>
+    </div>
+    <div class="window-body">
+      <div class="zoom-view" id="zoom-view">
+        <img id="gallery-image" src="data:," alt="" draggable="false">
+      </div>
+      <div class="zoom-bar">
+        <button type="button" id="zoom-out" aria-label="Zoom out">&minus;</button>
+        <span id="zoom-level">100%</span>
+        <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+        <button type="button" id="zoom-reset">Reset</button>
+      </div>
+      <div class="gallery-bar">
+        <button type="button" id="gallery-prev">&lt; Previous</button>
+        <span id="gallery-count"></span>
+        <button type="button" id="gallery-next">Next &gt;</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    document.querySelectorAll('a[href^="http"]').forEach(function (a) {
+      a.target = '_blank';
+      a.rel = 'noopener';
+    });
+  </script>
+
+  <script>
+    (function () {
+      var gallery = document.getElementById('gallery');
+      var image = document.getElementById('gallery-image');
+      var title = document.getElementById('gallery-title');
+      var count = document.getElementById('gallery-count');
+      var prev = document.getElementById('gallery-prev');
+      var next = document.getElementById('gallery-next');
+      var links = [];
+      var current = 0;
+
+      function show(i) {
+        current = (i + links.length) % links.length;
+        image.src = links[current].href;
+        image.alt = links[current].querySelector('img').alt;
+        count.textContent = (current + 1) + ' / ' + links.length;
+        prev.disabled = next.disabled = links.length < 2;
+      }
+
+      document.querySelectorAll('.shots a').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+          e.preventDefault();
+          var feature = link.closest('.feature');
+          links = Array.from(feature.querySelectorAll('.shots a'));
+          title.textContent = feature.querySelector('h3').textContent;
+          show(links.indexOf(link));
+          gallery.showModal();
+          layout();
+        });
+      });
+
+      var view = document.getElementById('zoom-view');
+      var level = document.getElementById('zoom-level');
+      var scale = 1, MIN = 0.5, MAX = 3;
+      var BASE_W = 720;
+      var CHROME_W = 34;
+      var CHROME_H = 160;
+
+      function layout() {
+        if (!gallery.open || !image.naturalWidth) return;
+        var ratio = image.naturalWidth / image.naturalHeight;
+        var maxW = window.innerWidth * 0.96 - CHROME_W;
+        var maxH = window.innerHeight * 0.96 - CHROME_H;
+        var w = Math.min(BASE_W * scale, maxW, maxH * ratio);
+        image.style.width = w + 'px';
+        image.style.height = (w / ratio) + 'px';
+        gallery.style.width = (w + CHROME_W) + 'px';
+        level.textContent = Math.round(scale * 100) + '%';
+        view.classList.toggle('zoomed', scale > 1);
+      }
+
+      function zoomAt(newScale) {
+        scale = Math.max(MIN, Math.min(MAX, newScale));
+        layout();
+      }
+
+      function resetZoom() {
+        zoomAt(1);
+      }
+
+      image.addEventListener('load', layout);
+      window.addEventListener('resize', layout);
+
+      view.addEventListener('wheel', function (e) {
+        e.preventDefault();
+        zoomAt(scale * (e.deltaY < 0 ? 1.15 : 1 / 1.15));
+      }, { passive: false });
+
+      view.addEventListener('click', function () {
+        if (scale > 1) resetZoom(); else zoomAt(1.75);
+      });
+
+      document.getElementById('zoom-in').addEventListener('click', function () { zoomAt(scale * 1.25); });
+      document.getElementById('zoom-out').addEventListener('click', function () { zoomAt(scale / 1.25); });
+      document.getElementById('zoom-reset').addEventListener('click', resetZoom);
+
+      prev.addEventListener('click', function () { show(current - 1); });
+      next.addEventListener('click', function () { show(current + 1); });
+      document.getElementById('gallery-close').addEventListener('click', function () {
+        gallery.close();
+      });
+
+      gallery.addEventListener('click', function (e) {
+        if (e.target === gallery) gallery.close();
+      });
+
+      gallery.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') show(current - 1);
+        if (e.key === 'ArrowRight') show(current + 1);
+        if (e.key === '+' || e.key === '=') zoomAt(scale * 1.25);
+        if (e.key === '-') zoomAt(scale / 1.25);
+        if (e.key === '0') resetZoom();
+      });
+    })();
+  </script>
+
+</body>
+</html>
