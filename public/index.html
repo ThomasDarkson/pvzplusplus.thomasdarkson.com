@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Plants vs. Zombies++</title>
-  <link rel="icon" type="image/x-icon" href="https://thomasdarkson.com/pvzpp/shit_logo.ico">
+  <title>Plants vs. Zombies Plus Plus</title>
+  <link rel="icon" type="image/x-icon" href="https://thomasdarkson.com/pvzplusplus/shit_logo.ico">
 
   <link rel="stylesheet" href="https://unpkg.com/xp.css">
 
@@ -276,6 +276,36 @@
       line-height: 1.8;
     }
 
+    .changelog details {
+      margin-top: 8px;
+      padding: 8px;
+      background: #f7f6f0;
+      border: 1px solid #aca899;
+    }
+
+    .changelog summary {
+      cursor: pointer;
+      font-weight: bold;
+      color: #245b9e;
+    }
+
+    .changelog h3 {
+      margin: 14px 0 4px;
+      font-size: 14px;
+      color: #315b25;
+    }
+
+    .changelog ul {
+      margin: 4px 0 10px;
+      padding-left: 24px;
+      line-height: 1.6;
+    }
+
+    .changelog ul ul {
+      margin-top: 2px;
+      margin-bottom: 4px;
+    }
+
     .footer {
       padding: 12px;
       text-align: center;
@@ -363,7 +393,7 @@
 
     <div class="title-bar">
       <div class="title-bar-text">
-        Plants vs. Zombies++
+        Plants vs. Zombies Plus Plus
       </div>
 
       <div class="title-bar-controls">
@@ -379,6 +409,8 @@
       <a href="#features">Features</a>
       <a href="#installation">Installation</a>
       <a href="#versions">Versions</a>
+      <a href="#changelog">Changelog</a>
+      <a href="compiling.html">Compiling</a>
       <a href="#credits">Credits</a>
       <a href="https://github.com/ThomasDarkson/PvZPlusPlus">GitHub</a>
     </nav>
@@ -387,9 +419,9 @@
 
       <header class="hero">
         <h1>
-          <img class="logo" src="https://thomasdarkson.com/pvzpp/shit_logo.png" alt="Plants vs. Zombies++">
+          <img class="logo" src="https://thomasdarkson.com/pvzplusplus/new_shit_logo.png" alt="Plants vs. Zombies Plus Plus">
         </h1>
-        <p>A mod of Plants vs. Zombies GOTY Edition, with new features and fixes</p>
+        <p>A mod for Plants vs. Zombies GOTY Edition, with new features and fixes</p>
       </header>
 
       <main class="content">
@@ -398,7 +430,7 @@
           <h2>Disclaimer</h2>
 
           <p>
-            PvZ++'s own code is licensed under the Apache 2.0 license. The license does not cover any game assets.
+            PvZ Plus Plus's own code is licensed under the Apache 2.0 license. The license does not cover any game assets.
           </p>
 
           <p>
@@ -406,7 +438,7 @@
           </p>
 
           <p>
-            PvZ++ doesn't redistribute assets from the GOTY Edition. 
+            PvZ Plus Plus doesn't redistribute assets from the GOTY Edition. 
             However, it <strong>does include some assets from the console editions</strong>, mainly from the PS3 version, plus the cage from the Nintendo DS version for Zombie Trap, and the zombie eating the Xbox 360 gamepad image for the VS Mode from the Xbox 360 version.
             <br><br>
             These are needed for features like widescreen, VS Mode and Co-op. 
@@ -415,11 +447,15 @@
         </section>
 
         <div class="download">
-          <h2>Download Plants vs. Zombies++</h2>
+          <h2>Download Plants vs. Zombies Plus Plus</h2>
 
           <div class="download-buttons">
-            <a href="https://github.com/ThomasDarkson/PvZPlusPlus/releases/download/1.0.0/PvZ++1.0.0.zip">
-              <button>Download</button>
+            <a href="https://github.com/ThomasDarkson/PvZPlusPlus/releases/download/2.0.0/PvZ++2.0.0_win_amd64.zip">
+              <button>Download (Windows x64)</button>
+            </a>
+            
+            <a href="https://github.com/ThomasDarkson/PvZPlusPlus/releases/download/2.0.0/PvZ++2.0.0_linux_amd64.zip">
+              <button>Download (Linux x64)</button>
             </a>
 
             <a href="https://github.com/ThomasDarkson/PvZPlusPlus">
@@ -430,15 +466,14 @@
           <div class="requirements">
             <h3>Requirements</h3>
             <ul>
-              <li>Windows 10 x64 or Windows 11</li>
-              <li>Any GPU that supports DirectX 11</li>
+              <li>Windows 10 x64 or Windows 11 or Linux x64 <strong>with glibc 2.27 or higher</strong></li>
+              <li>Any GPU that supports DirectX 11 or (OpenGL on Linux)</li>
               <li>
                 <strong>Legal copy of
                 <a href="https://store.steampowered.com/app/3590/Plants_vs_Zombies_GOTY_Edition/" target="_blank" rel="noopener">Plants vs. Zombies GOTY Edition</a>
                 on Steam</strong>
               </li>
             </ul>
-            <p>Linux support will be added at a later date.</p>
           </div>
 
           <div class="notice">
@@ -453,7 +488,7 @@
           <h2>About</h2>
 
           <p>
-            Plants vs. Zombies++ is a fork of
+            Plants vs. Zombies Plus Plus is a fork of
             <a href="https://github.com/InLiothixi/stabledecompile">
               stabledecompile
             </a>,
@@ -476,25 +511,29 @@
 
             <div class="feature">
               <h3>Full Widescreen</h3>
-              <p>PvZ++ supports full sidescreen for all screens.</p>
+              <p>PvZ Plus Plus supports full sidescreen for all screens.</p>
               <div class="shots">
-                <a href="https://thomasdarkson.com/pvzpp/widescreen/1.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzpp/widescreen/1.png" alt="Full Widescreen screenshot 1" loading="lazy"></a>
-                <a href="https://thomasdarkson.com/pvzpp/widescreen/2.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzpp/widescreen/2.png" alt="Full Widescreen screenshot 2" loading="lazy"></a>
+                <a href="https://thomasdarkson.com/pvzplusplus/widescreen/1.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/widescreen/1.png" alt="Full Widescreen screenshot 1" loading="lazy"></a>
+                <a href="https://thomasdarkson.com/pvzplusplus/widescreen/2.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/widescreen/2.png" alt="Full Widescreen screenshot 2" loading="lazy"></a>
               </div>
             </div>
 
             <div class="feature">
               <h3>VS and Co-op</h3>
               <p>
-                The original VS and Co-op experiences are added from the console editions.<br>One player uses the mouse and the other uses a keyboard.
+                The original VS and Co-op experiences are added from the console editions.<br>One player uses the mouse and the other uses a keyboard.<br><br>
+                The Co-op is extended to normal Adventure levels, so a second player 2 can join on Adventure mode to play.<br>
+                To join Adventure mode with player, while in game, press any button on a controller.
               </p>
               <div class="shots">
-                <a href="https://thomasdarkson.com/pvzpp/vs/2.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzpp/vs/2.png" alt="VS and Co-op screenshot 1" loading="lazy"></a>
-                <a href="https://thomasdarkson.com/pvzpp/vs/3.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzpp/vs/3.png" alt="VS and Co-op screenshot 2" loading="lazy"></a>
-                <a href="https://thomasdarkson.com/pvzpp/vs/1.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzpp/vs/1.png" alt="VS and Co-op screenshot 3" loading="lazy"></a>
-                <a href="https://thomasdarkson.com/pvzpp/coop/1.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzpp/coop/1.png" alt="VS and Co-op screenshot 4" loading="lazy"></a>
-                <a href="https://thomasdarkson.com/pvzpp/coop/2.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzpp/coop/2.png" alt="VS and Co-op screenshot 5" loading="lazy"></a>
-                <a href="https://thomasdarkson.com/pvzpp/coop/3.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzpp/coop/3.png" alt="VS and Co-op screenshot 6" loading="lazy"></a>
+                <a href="https://thomasdarkson.com/pvzplusplus/vs/1.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/vs/1.png" alt="VS and Co-op screenshot 1" loading="lazy"></a>
+                <a href="https://thomasdarkson.com/pvzplusplus/vs/2.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/vs/2.png" alt="VS and Co-op screenshot 2" loading="lazy"></a>
+                <a href="https://thomasdarkson.com/pvzplusplus/vs/3.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/vs/3.png" alt="VS and Co-op screenshot 3" loading="lazy"></a>
+                <a href="https://thomasdarkson.com/pvzplusplus/vs/4.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/vs/4.png" alt="VS and Co-op screenshot 3" loading="lazy"></a>
+                <a href="https://thomasdarkson.com/pvzplusplus/coop/1.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/coop/1.png" alt="VS and Co-op screenshot 4" loading="lazy"></a>
+                <a href="https://thomasdarkson.com/pvzplusplus/coop/2.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/coop/2.png" alt="VS and Co-op screenshot 5" loading="lazy"></a>
+                <a href="https://thomasdarkson.com/pvzplusplus/coop/3.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/coop/3.png" alt="VS and Co-op screenshot 6" loading="lazy"></a>
+                
               </div>
             </div>
 
@@ -504,8 +543,8 @@
                 Heavy Weapon from Xbox 360 / PS3 and Zombie Trap from Nintendo DS are added.
               </p>
               <div class="shots">
-                <a href="https://thomasdarkson.com/pvzpp/minigames/heavy_weapon.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzpp/minigames/heavy_weapon.png" alt="Extra Mini-games screenshot 1" loading="lazy"></a>
-                <a href="https://thomasdarkson.com/pvzpp/minigames/trap.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzpp/minigames/trap.png" alt="Extra Mini-games screenshot 2" loading="lazy"></a>
+                <a href="https://thomasdarkson.com/pvzplusplus/minigames/heavy_weapon.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/minigames/heavy_weapon.png" alt="Extra Mini-games screenshot 1" loading="lazy"></a>
+                <a href="https://thomasdarkson.com/pvzplusplus/minigames/trap.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/minigames/trap.png" alt="Extra Mini-games screenshot 2" loading="lazy"></a>
               </div>
             </div>
 
@@ -513,7 +552,7 @@
               <h3>Full GOTY Support</h3>
               <p>Full support for Zombatar and GOTY achievements.</p>
               <div class="shots">
-                <a href="https://thomasdarkson.com/pvzpp/zombatar.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzpp/zombatar.png" alt="Full GOTY Support screenshot 1" loading="lazy"></a>
+                <a href="https://thomasdarkson.com/pvzplusplus/zombatar.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/zombatar.png" alt="Full GOTY Support screenshot 1" loading="lazy"></a>
               </div>
             </div>
 
@@ -541,25 +580,81 @@
 
                 <h4>Endless Edition, China (8)</h4>
                 <p>Purple Card Master 1, Purple Card Master 2, Purple Card Master 3, Purple Card Master 4, Purple Card Master 5, Purple Card Master 6, Purple Card Master 7, Purple Card Master 8</p>
+                
+                
               </details>
+              <br>
+              A reset feature for achievements is also added. By pressing and holding an achievement, you can reset the achievement so you can reunlock it.
+              <br>(Some achievements cannot be reset.)
+              
+              <div class="shots">
+                <a href="https://thomasdarkson.com/pvzplusplus/achievements/1.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/achievements/1.png" alt="Achievements screenshot 1" loading="lazy"></a>
+                <a href="https://thomasdarkson.com/pvzplusplus/achievements/2.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/achievements/2.png" alt="Achievements screenshot 2" loading="lazy"></a>
+              </div>
             </div>
 
             <div class="feature">
               <h3>Level Selector</h3>
               <p>A level selector is added, so you can replay any level any time.</p>
               <div class="shots">
-                <a href="https://thomasdarkson.com/pvzpp/level_selector.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzpp/level_selector.png" alt="Level Selector screenshot 1" loading="lazy"></a>
+                <a href="https://thomasdarkson.com/pvzplusplus/level_selector.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/level_selector.png" alt="Level Selector screenshot 1" loading="lazy"></a>
               </div>
             </div>
 
             <div class="feature">
-              <h3>Graphics Options</h3>
+              <h3>More Graphics Options</h3>
               <p>
-                Higher render resolutions (up to 8K), a sharpness slider and FPS limits up to 360.
-                <br>The game still uses the original game's low resolution artwork, <strong>so the quality is limited</strong>.
+                Original game rendered the game at 800x600. It is safe to say that this is pretty low by today's standards. 
+                <br>PvZ Plus Plus renders the game at 1280x720 by default, and can render up to 8K. 
+                <br>Available resolution options are 1280x720, 1600x900, 1920x1080, 2560x1440, 3840x2160 and 7680x4320. Note that the game is still using assets from the original GOTY edition, so the original low resolution artwork can limit sharpness.
+                <br><br>
+                PvZ Plus Plus features an <strong>FPS Limit</strong> option that supports up to 360 FPS. The game's engine was updated to support high FPS numbers.
+                <br><br>
+                PvZ Plus Plus also features a <strong>Sharpness</strong> slider, which applies a sharpness filter over the whole game. 100% sharpness may make the edges harsh.
               </p>
               <div class="shots">
-                <a href="https://thomasdarkson.com/pvzpp/options.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzpp/options.png" alt="Graphics Options screenshot 1" loading="lazy"></a>
+                <a href="https://thomasdarkson.com/pvzplusplus/options.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/options.png" alt="Graphics Options screenshot 1" loading="lazy"></a>
+              </div>
+            </div>
+            
+            <div class="feature">
+              <h3>Mystery Sprouts</h3>
+              <p>
+                <a href="https://plantsvszombies.wiki.gg/wiki/Mystery_Sprout" target="_blank">Mystery sprouts</a> from the mobile versions are added to the game. 
+                <br>Since the GOTY edition didn't have micro-transactions, their prices are reduced and the limit of one sprout per day is removed.<br>
+                You can't buy any Mystery Sprout if you don't have any space on your garden (you also can't buy Gold Mystery Sprout if you have space but have every unique Zen Garden plant).
+                <br><br>
+                
+                <table>
+                  <tr>
+                    <th>Type</th>
+                    <th>Cost</th>
+                    <th>Reward</th>
+                  </tr>
+                  <tr>
+                    <td>Mystery Sprout</td>
+                    <td>2500$</td>
+                    <td>Gives you a random plant for your Zen Garden</td>
+                  </tr>
+                  <tr>
+                    <td>Bronze Mystery Sprout</td>
+                    <td>5000$</td>
+                    <td>Gives you a random plant for your Zen Garden, 25% chance it is a plant that you don't have in your garden</td>
+                  </tr>
+                  <tr>
+                    <td>Silver Mystery Sprout</td>
+                    <td>7500$</td>
+                    <td>Gives you a random plant for your Zen Garden, 25% chance it is a plant that you don't have in your garden</td>
+                  </tr>
+                  <tr>
+                    <td>Gold Mystery Sprout</td>
+                    <td>10000$</td>
+                    <td>Gives you a random plant for your Zen Garden, guaranteed to be a plant you don't have in your garden</td>
+                  </tr>
+                </table>
+              </p>
+              <div class="shots">
+                <a href="https://thomasdarkson.com/pvzplusplus/zen_garden.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/zen_garden.png" alt="Shop screenshot 1" loading="lazy"></a>
               </div>
             </div>
 
@@ -574,8 +669,8 @@
                 </ul>
               </div>
               <div class="shots">
-                <a href="https://thomasdarkson.com/pvzpp/almanac/1.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzpp/almanac/1.png" alt="Extended Almanac screenshot 1" loading="lazy"></a>
-                <a href="https://thomasdarkson.com/pvzpp/almanac/2.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzpp/almanac/2.png" alt="Extended Almanac screenshot 2" loading="lazy"></a>
+                <a href="https://thomasdarkson.com/pvzplusplus/almanac/1.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/almanac/1.png" alt="Extended Almanac screenshot 1" loading="lazy"></a>
+                <a href="https://thomasdarkson.com/pvzplusplus/almanac/2.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/almanac/2.png" alt="Extended Almanac screenshot 2" loading="lazy"></a>
               </div>
             </div>
 
@@ -583,6 +678,13 @@
               <h3>Easier Modding</h3>
               <p>
                 The game's code is compiled at startup. This means you can edit the game's code<br>without rebuilding the whole game or needing to install C++ building tools.<br>The game uses C++, and the C++ standard is raised to C++23.
+                
+                <br><br>
+                The source code of the game is in <code>pvz-src/</code>.
+                <br><br>
+                The original game's assets are in main.pak, which you need to extract and repack to make any changes to it. PvZ Plus Plus extracts the assets from the main.pak you provide from your legal copy, and you can edit the assets directly. 
+                <br>
+                The extracted assets are in <code>game-data\imported-assets</code>.
               </p>
             </div>
 
@@ -594,18 +696,21 @@
 
           <ol class="steps">
             <li>
-              <a href="https://github.com/ThomasDarkson/PvZPlusPlus/releases/download/1.0.0/PvZ++1.0.0.zip">
-                Download
-              </a>
-              the latest release.
+              Download the latest release.
             </li>
             <li>Extract the ZIP file anywhere.</li>
-            <li>Run <code>PvZ++.exe</code>.</li>
+            <li>Run <code>PvZ++.exe</code> (<code>PvZ++</code> on Linux).</li>
             <li>
               When prompted, select <code>main.pak</code>
               from your Steam GOTY installation.<br>
               
-              The <code>main.pak</code> is usually located at <code>C:\Program Files (x86)\Steam\steamapps\common\Plants Vs Zombies\main.pak</code>.
+              The <code>main.pak</code> is usually located at <code>C:\Program Files (x86)\Steam\steamapps\common\Plants Vs Zombies\main.pak</code> on Windows.<br>
+              The Linux directory can be one of these:
+              <ul>
+                <li><code>~/.local/share/Steam/steamapps/common/Plants Vs Zombies/main.pak</code></li>
+                <li><code>~/.steam/steam/steamapps/common/Plants Vs Zombies/main.pak</code></li>
+                <li><code>~/.var/app/com.valvesoftware.Steam/.local/share/Steam/steamapps/common/Plants Vs Zombies/main.pak</code></li>
+              </ul>
             </li>
             <li>Wait for the game to compile, then play.</li>
           </ol>
@@ -616,11 +721,63 @@
 
           <ul class="steps">
             <li>
-              <strong>1.0.0</strong> (latest) —
-              <a href="https://github.com/ThomasDarkson/PvZPlusPlus/releases/download/1.0.0/PvZ++1.0.0.zip">Download ZIP</a> ·
+              <strong>2.0.0</strong> (latest) -
+              <a href="https://github.com/ThomasDarkson/PvZPlusPlus/releases/download/2.0.0/PvZ++2.0.0_win_amd64.zip">Download Windows x64</a> ·
+              <a href="https://github.com/ThomasDarkson/PvZPlusPlus/releases/download/2.0.0/PvZ++2.0.0_linux_amd64.zip">Download Linux x64</a> ·
+              <a href="https://github.com/ThomasDarkson/PvZPlusPlus/releases/tag/2.0.0">Release page</a>
+            </li>
+            <li>
+              1.0.0 -
+              <a href="https://github.com/ThomasDarkson/PvZPlusPlus/releases/download/1.0.0/PvZ++1.0.0.zip">Download Windows x64</a> ·
               <a href="https://github.com/ThomasDarkson/PvZPlusPlus/releases/tag/1.0.0">Release page</a>
             </li>
           </ul>
+        </section>
+
+        <section id="changelog" class="changelog">
+          <h2>Changelog</h2>
+
+          <details open>
+            <summary>Version 2.0.0</summary>
+
+            <h3>Additions</h3>
+            <ul>
+              <li>Added Linux support</li>
+              <li>Added Mystery Sprouts to Crazy Dave's shop</li>
+              <li>Added support for original GOTY profiles. They're imported automatically, and the user will be asked if they want to overwrite any conflicting profiles (Windows only).</li>
+              <li>Added a <code>Report a bug</code> button in the Options menu</li>
+              <li>Added a press-and-hold feature to reset achievements</li>
+              <li>Added a progress counter to the Achievements menu</li>
+            </ul>
+
+            <h3>Changes</h3>
+            <ul>
+              <li>Replaced SexyAppFramework with SexierAppFramework
+                <ul>
+                  <li><code>Sexy.TodLib</code> → <code>Sexier.TodLib</code></li>
+                  <li><code>namespace Sexy</code> → <code>namespace Sexier</code></li>
+                  <li>All functions that contain <code>sexy</code> in their name have the <code>sexy</code> part renamed to <code>sexier</code></li>
+                </ul>
+              </li>
+              <li>Changed the <code>Window size</code> option to <code>Resolution</code> and added back and forward buttons so you can switch between resolutions more easily</li>
+            </ul>
+
+            <h3>Fixes</h3>
+            <ul>
+              <li>Fixed a freeze happening on World 2 where Crazy Dave asks you to upgrade your seed slot</li>
+              <li>Fixed Gravestone's shadow in Versus Mode</li>
+              <li>Fixed Gravestone producing a brain immediately at the start of a match</li>
+              <li>Fixed a bug where you could get illegal plants in replays of levels 1-1 and 1-4</li>
+              <li>Reduced overall memory usage</li>
+            </ul>
+          </details>
+        </section>
+        
+        
+        <section id="changelog" class="changelog">
+          <h2>Compiling</h2>
+          
+          <i><a href="compiling.html">Please check this section if you want to compile PvZ Plus Plus itself</a></i>
         </section>
 
         <section id="credits">
@@ -630,24 +787,29 @@
             <strong>
               <a href="https://thomasdarkson.com">Thomas Darkson</a>
             </strong>
-            — Creator of PvZ++<br>
+            - Creator of PvZ Plus Plus<br>
 
             <strong>
               <a href="https://github.com/InLiothixi">InLiothixi</a>
             </strong>
-            — Made stabledecompile, PvZ++ wouldn't be possible without it<br>
+            - Made stabledecompile, PvZ Plus Plus wouldn't be possible without it<br>
 
             <strong>
               <a href="https://www.ea.com/ea-studios/popcap">PopCap Games</a>
             </strong>
-            — Made Plants vs. Zombies. The game's code and assets belong to EA and PopCap Games.<br>
+            - Made Plants vs. Zombies. The game's code and assets belong to EA and PopCap Games.<br>
 
             <strong>
               <a href="https://github.com/HenryJk/PvZWidescreen">
                 PvZWidescreen
               </a>
             </strong>
-            — Some of the widescreen assets were taken from this mod
+            - Some of the widescreen assets were taken from this mod<br>
+            
+            <strong>
+              <a href="https://haxe.org">Haxe</a> and <a href="https://www.openfl.org/">OpenFL</a>
+            </strong>
+            - PvZ Plus Plus's code is written in Haxe and uses OpenFL to render the game
           </div>
         </section>
 
@@ -723,7 +885,7 @@
       var view = document.getElementById('zoom-view');
       var level = document.getElementById('zoom-level');
       var scale = 1, MIN = 0.5, MAX = 3;
-      var BASE_W = 720;
+      var BASE_W = 1280;
       var CHROME_W = 34;
       var CHROME_H = 160;
 
