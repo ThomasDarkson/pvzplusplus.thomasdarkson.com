@@ -306,6 +306,11 @@
       margin-bottom: 4px;
     }
 
+    .download .changelog {
+      margin-top: 15px;
+      text-align: left;
+    }
+
     .footer {
       padding: 12px;
       text-align: center;
@@ -410,9 +415,10 @@
       <a href="#installation">Installation</a>
       <a href="#versions">Versions</a>
       <a href="#changelog">Changelog</a>
-      <a href="compiling.html">Compiling</a>
+      <a href="#compiling">Compiling</a>
       <a href="#credits">Credits</a>
       <a href="https://github.com/ThomasDarkson/PvZPlusPlus">GitHub</a>
+      <a href="https://github.com/ThomasDarkson/pvzplusplus.thomasdarkson.com">GitHub (This website's source code)</a>
     </nav>
 
     <div class="window-body">
@@ -442,19 +448,19 @@
             However, it <strong>does include some assets from the console editions</strong>, mainly from the PS3 version, plus the cage from the Nintendo DS version for Zombie Trap, and the zombie eating the Xbox 360 gamepad image for the VS Mode from the Xbox 360 version.
             <br><br>
             These are needed for features like widescreen, VS Mode and Co-op. 
-            <strong>These assets belong to EA and PopCap Games.</strong> If you are a rights holder and want them removed, please <a href="mailto:thomasdarkson786@gmail.com">contact me</a> and I'll take down the project and cease development.
+            <strong>These assets belong to EA and PopCap Games.</strong> If you are a rights holder and want them removed, please <a href="mailto:thomasdarkson0@gmail.com">contact me</a> and I'll take down the project and cease development.
           </p>
         </section>
 
         <div class="download">
-          <h2>Download Plants vs. Zombies Plus Plus</h2>
+          <h2>Download Plants vs. Zombies Plus Plus 2.0.1</h2>
 
           <div class="download-buttons">
-            <a href="https://github.com/ThomasDarkson/PvZPlusPlus/releases/download/2.0.0/PvZ++2.0.0_win_amd64.zip">
+            <a href="https://github.com/ThomasDarkson/PvZPlusPlus/releases/download/2.0.1/PvZ++2.0.1_win_amd64.zip">
               <button>Download (Windows x64)</button>
             </a>
             
-            <a href="https://github.com/ThomasDarkson/PvZPlusPlus/releases/download/2.0.0/PvZ++2.0.0_linux_amd64.zip">
+            <a href="https://github.com/ThomasDarkson/PvZPlusPlus/releases/download/2.0.1/PvZ++2.0.1_linux_amd64.zip">
               <button>Download (Linux x64)</button>
             </a>
 
@@ -467,7 +473,7 @@
             <h3>Requirements</h3>
             <ul>
               <li>Windows 10 x64 or Windows 11 or Linux x64 <strong>with glibc 2.27 or higher</strong></li>
-              <li>Any GPU that supports DirectX 11 or (OpenGL on Linux)</li>
+              <li>Any GPU that supports DirectX 11 (or OpenGL on Linux)</li>
               <li>
                 <strong>Legal copy of
                 <a href="https://store.steampowered.com/app/3590/Plants_vs_Zombies_GOTY_Edition/" target="_blank" rel="noopener">Plants vs. Zombies GOTY Edition</a>
@@ -482,6 +488,8 @@
             Other editions are not supported. The game will ask for
             your <code>main.pak</code> file the first time you launch it.
           </div>
+
+          <div id="latest-changes" class="changelog"></div>
         </div>
 
         <section id="about">
@@ -492,7 +500,7 @@
             <a href="https://github.com/InLiothixi/stabledecompile">
               stabledecompile
             </a>,
-            aimed to make modding Plants vs. Zombies easier with Just-in-Time compiling.
+            aimed to make modding Plants vs. Zombies easier with Just-in-Time compilation.
           </p>
 
           <p>
@@ -500,7 +508,7 @@
           </p>
 
           <p>
-            The game also is not dependent on <code>.pak</code> files, so you can edit the assets without extracting and repacking .pak files.  
+            The game is also not dependent on <code>.pak</code> files, so you can edit the assets without extracting and repacking .pak files.  
           </p>
         </section>
 
@@ -510,8 +518,22 @@
           <div class="features">
 
             <div class="feature">
+              <h3>Easier Modding</h3>
+              <p>
+                The game's code is compiled at startup. This means you can edit the game's code<br>without rebuilding the whole game or needing to install C++ building tools.<br>The game uses C++, and the C++ standard is raised to C++23.
+                
+                <br><br>
+                The source code of the game is in <code>pvz-src/</code>.
+                <br><br>
+                The original game's assets are in main.pak, which you need to extract and repack to make any changes to it. PvZ Plus Plus extracts the assets from the main.pak you provide from your legal copy, and you can edit the assets directly. 
+                <br>
+                The extracted assets are in <code>game-data\imported-assets</code>.
+              </p>
+            </div>
+
+            <div class="feature">
               <h3>Full Widescreen</h3>
-              <p>PvZ Plus Plus supports full sidescreen for all screens.</p>
+              <p>PvZ Plus Plus supports full widescreen for all screens.</p>
               <div class="shots">
                 <a href="https://thomasdarkson.com/pvzplusplus/widescreen/1.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/widescreen/1.png" alt="Full Widescreen screenshot 1" loading="lazy"></a>
                 <a href="https://thomasdarkson.com/pvzplusplus/widescreen/2.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/widescreen/2.png" alt="Full Widescreen screenshot 2" loading="lazy"></a>
@@ -522,8 +544,8 @@
               <h3>VS and Co-op</h3>
               <p>
                 The original VS and Co-op experiences are added from the console editions.<br>One player uses the mouse and the other uses a keyboard.<br><br>
-                The Co-op is extended to normal Adventure levels, so a second player 2 can join on Adventure mode to play.<br>
-                To join Adventure mode with player, while in game, press any button on a controller.
+                Co-op mode is extended to normal Adventure levels, so a second player can join in Adventure mode to play.<br>
+                To join Adventure mode as Player 2, while in game, press any button on a controller.
               </p>
               <div class="shots">
                 <a href="https://thomasdarkson.com/pvzplusplus/vs/1.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/vs/1.png" alt="VS and Co-op screenshot 1" loading="lazy"></a>
@@ -595,7 +617,7 @@
 
             <div class="feature">
               <h3>Level Selector</h3>
-              <p>A level selector is added, so you can replay any level any time.</p>
+              <p>A level selector is added, so you can replay any level at any time.</p>
               <div class="shots">
                 <a href="https://thomasdarkson.com/pvzplusplus/level_selector.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/level_selector.png" alt="Level Selector screenshot 1" loading="lazy"></a>
               </div>
@@ -604,7 +626,7 @@
             <div class="feature">
               <h3>More Graphics Options</h3>
               <p>
-                Original game rendered the game at 800x600. It is safe to say that this is pretty low by today's standards. 
+                The original game rendered at 800x600. It is safe to say that this is pretty low by today's standards. 
                 <br>PvZ Plus Plus renders the game at 1280x720 by default, and can render up to 8K. 
                 <br>Available resolution options are 1280x720, 1600x900, 1920x1080, 2560x1440, 3840x2160 and 7680x4320. Note that the game is still using assets from the original GOTY edition, so the original low resolution artwork can limit sharpness.
                 <br><br>
@@ -613,7 +635,7 @@
                 PvZ Plus Plus also features a <strong>Sharpness</strong> slider, which applies a sharpness filter over the whole game. 100% sharpness may make the edges harsh.
               </p>
               <div class="shots">
-                <a href="https://thomasdarkson.com/pvzplusplus/options.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/options.png" alt="Graphics Options screenshot 1" loading="lazy"></a>
+                <a href="https://thomasdarkson.com/pvzplusplus/new_options.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/new_options.png" alt="Graphics Options screenshot 1" loading="lazy"></a>
               </div>
             </div>
             
@@ -622,7 +644,7 @@
               <p>
                 <a href="https://plantsvszombies.wiki.gg/wiki/Mystery_Sprout" target="_blank">Mystery sprouts</a> from the mobile versions are added to the game. 
                 <br>Since the GOTY edition didn't have micro-transactions, their prices are reduced and the limit of one sprout per day is removed.<br>
-                You can't buy any Mystery Sprout if you don't have any space on your garden (you also can't buy Gold Mystery Sprout if you have space but have every unique Zen Garden plant).
+                You can't buy any Mystery Sprout if you don't have any space in your garden (you also can't buy Gold Mystery Sprout if you have space but have every unique Zen Garden plant).
                 <br><br>
                 
                 <table>
@@ -644,7 +666,7 @@
                   <tr>
                     <td>Silver Mystery Sprout</td>
                     <td>7500$</td>
-                    <td>Gives you a random plant for your Zen Garden, 25% chance it is a plant that you don't have in your garden</td>
+                    <td>Gives you a random plant for your Zen Garden, 50% chance it is a plant that you don't have in your garden</td>
                   </tr>
                   <tr>
                     <td>Gold Mystery Sprout</td>
@@ -675,17 +697,22 @@
             </div>
 
             <div class="feature">
-              <h3>Easier Modding</h3>
-              <p>
-                The game's code is compiled at startup. This means you can edit the game's code<br>without rebuilding the whole game or needing to install C++ building tools.<br>The game uses C++, and the C++ standard is raised to C++23.
-                
-                <br><br>
-                The source code of the game is in <code>pvz-src/</code>.
-                <br><br>
-                The original game's assets are in main.pak, which you need to extract and repack to make any changes to it. PvZ Plus Plus extracts the assets from the main.pak you provide from your legal copy, and you can edit the assets directly. 
-                <br>
-                The extracted assets are in <code>game-data\imported-assets</code>.
-              </p>
+              <h3>Limbo Page</h3>
+              <p>The Limbo section is available on the mini-games and survival page, containing unused mini-games and survival modes from the original game.</p>
+              <div class="shots">
+                <a href="https://thomasdarkson.com/pvzplusplus/limbo/1.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/limbo/1.png" alt="Limbo Page screenshot 1" loading="lazy"></a>
+                <a href="https://thomasdarkson.com/pvzplusplus/limbo/2.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/limbo/2.png" alt="Limbo Page screenshot 2" loading="lazy"></a>
+              </div>
+
+              <details class="achievements">
+                <summary>Click to Show More Images</summary>
+                <div class="shots">
+                  <a href="https://thomasdarkson.com/pvzplusplus/limbo/3.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/limbo/3.png" alt="Limbo Page screenshot 3" loading="lazy"></a>
+                  <a href="https://thomasdarkson.com/pvzplusplus/limbo/4.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/limbo/4.png" alt="Limbo Page screenshot 4" loading="lazy"></a>
+                  <a href="https://thomasdarkson.com/pvzplusplus/limbo/5.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/limbo/5.png" alt="Limbo Page screenshot 5" loading="lazy"></a>
+                  <a href="https://thomasdarkson.com/pvzplusplus/limbo/6.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/limbo/6.png" alt="Limbo Page screenshot 6" loading="lazy"></a>
+                </div>
+              </details>
             </div>
 
           </div>
@@ -721,7 +748,13 @@
 
           <ul class="steps">
             <li>
-              <strong>2.0.0</strong> (latest) -
+              <strong>2.0.1</strong> (latest) -
+              <a href="https://github.com/ThomasDarkson/PvZPlusPlus/releases/download/2.0.1/PvZ++2.0.1_win_amd64.zip">Download Windows x64</a> ·
+              <a href="https://github.com/ThomasDarkson/PvZPlusPlus/releases/download/2.0.1/PvZ++2.0.1_linux_amd64.zip">Download Linux x64</a> ·
+              <a href="https://github.com/ThomasDarkson/PvZPlusPlus/releases/tag/2.0.1">Release page</a>
+            </li>
+            <li>
+              2.0.0 -
               <a href="https://github.com/ThomasDarkson/PvZPlusPlus/releases/download/2.0.0/PvZ++2.0.0_win_amd64.zip">Download Windows x64</a> ·
               <a href="https://github.com/ThomasDarkson/PvZPlusPlus/releases/download/2.0.0/PvZ++2.0.0_linux_amd64.zip">Download Linux x64</a> ·
               <a href="https://github.com/ThomasDarkson/PvZPlusPlus/releases/tag/2.0.0">Release page</a>
@@ -738,13 +771,41 @@
           <h2>Changelog</h2>
 
           <details open>
+            <summary>Version 2.0.1</summary>
+
+            <h3>Additions</h3>
+            <ul>
+              <li>Added a new entry to the Report a Bug menu: <code>Also include a ZIP file of your save folder</code></li>
+            </ul>
+
+            <h3>Changes</h3>
+            <ul>
+              <li>The Limbo page is now available by default</li>
+              <li>Adjusted the entries in the options menu so they can fit the menu</li>
+              <li>Improved Crazy Dave's animations</li>
+            </ul>
+
+            <h3>Fixes</h3>
+            <ul>
+              <li>Fixed an issue where the game would freeze on levels such as 4-4, 4-5 and 5-1</li>
+              <li>Fixed an issue where the game would freeze when you click Shop in the seed selection screen</li>
+              <li>Fixed an issue where you would get softlocked in the Zen Garden tutorial</li>
+              <li>Fixed a freeze that occurred after completing Adventure Mode for the first time</li>
+              <li>Fixed an issue where achievements you didn't unlock would show up after you beat a level</li>
+              <li>Fixed an issue where in the mystery sprouts page, if Adventure Mode had not been beaten at least once, it would say Page 5 of 4</li>
+              <li>Fixed an issue where the background would appear black on the screen where a new plant is unlocked</li>
+              <li>Fixed an issue where zombie portraits would appear glitched when returning to the almanac after playing or entering a level (Linux only)</li>
+            </ul>
+          </details>
+
+          <details>
             <summary>Version 2.0.0</summary>
 
             <h3>Additions</h3>
             <ul>
               <li>Added Linux support</li>
               <li>Added Mystery Sprouts to Crazy Dave's shop</li>
-              <li>Added support for original GOTY profiles. They're imported automatically, and the user will be asked if they want to overwrite any conflicting profiles (Windows only).</li>
+              <li>Added support for original GOTY profiles. They're imported automatically, and the user will be asked if they want to overwrite any conflicting profiles</li>
               <li>Added a <code>Report a bug</code> button in the Options menu</li>
               <li>Added a press-and-hold feature to reset achievements</li>
               <li>Added a progress counter to the Achievements menu</li>
@@ -774,10 +835,10 @@
         </section>
         
         
-        <section id="changelog" class="changelog">
+        <section id="compiling">
           <h2>Compiling</h2>
           
-          <i><a href="compiling.html">Please check this section if you want to compile PvZ Plus Plus itself</a></i>
+          <i class="compiling"><a href="compiling.html">Please check this section if you want to compile PvZ Plus Plus itself</a></i>
         </section>
 
         <section id="credits">
@@ -842,6 +903,20 @@
       </div>
     </div>
   </dialog>
+
+  <script>
+    (function () {
+      var latest = document.querySelector('#changelog details');
+      var target = document.getElementById('latest-changes');
+      if (!latest || !target) return;
+
+      var copy = latest.cloneNode(true);
+      copy.open = false;
+      var summary = copy.querySelector('summary');
+      summary.textContent = "What's new in " + summary.textContent.trim().replace('Version', '');
+      target.appendChild(copy);
+    })();
+  </script>
 
   <script>
     document.querySelectorAll('a[href^="http"]').forEach(function (a) {
