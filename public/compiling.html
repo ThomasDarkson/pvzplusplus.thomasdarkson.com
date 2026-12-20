@@ -1,201 +1,418 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Compiling PvZ Plus Plus</title>
-  <link rel="icon" type="image/x-icon" href="https://thomasdarkson.com/pvzplusplus/shit_logo.ico">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compiling PvZ Plus Plus</title>
+    <link rel="icon" type="image/x-icon" href="https://thomasdarkson.com/pvzplusplus/shit_logo.ico">
 
-  <link rel="stylesheet" href="https://unpkg.com/xp.css">
-
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    html,
-    body {
-      margin: 0;
-      padding: 0;
-      height: 100%;
-      overflow: hidden;
-    }
-
-    body {
-      font-size: 13px;
-      color: #222;
-      -webkit-font-smoothing: none;
-    }
-
-    body,
-    body *:not(code):not(pre) {
-      font-family: "Tahoma", "Pixelated MS Sans Serif", Arial, sans-serif !important;
-    }
-
-    a {
-      color: #245b9e;
-    }
-
-    code {
-      font-family: Consolas, "Lucida Console", "Courier New", monospace;
-      font-size: 1em;
-      padding: 1px 4px;
-      background: #fff;
-      border: 1px solid #aca899;
-      overflow-wrap: anywhere;
-      -webkit-font-smoothing: auto;
-    }
-
-    pre {
-      margin: 8px 0;
-      padding: 8px 10px;
-      background: #fff;
-      border: 1px solid #aca899;
-      overflow-x: auto;
-    }
-
-    pre code {
-      padding: 0;
-      border: none;
-      background: none;
-      overflow-wrap: normal;
-    }
-
-    .note {
-      margin: 10px 0;
-      padding: 10px;
-      background: #fff6d8;
-      border: 1px solid #c6a957;
-    }
-
-    #compiling h3 {
-      margin-top: 16px;
-    }
-
-    #compiling h4 {
-      margin: 14px 0 4px;
-      font-size: 13px;
-      color: #315b25;
-    }
-
-    #compiling ul {
-      line-height: 1.7;
-    }
-
-    .toolbar,
-    .main-window > .window-body {
-      zoom: 1.5;
-    }
-
-    .main-window {
-      display: flex;
-      flex-direction: column;
-      width: 100%;
-      height: 100vh;
-      height: 100dvh;
-    }
-
-    .main-window > .title-bar {
-      flex-shrink: 0;
-      border-radius: 0;
-    }
-
-    .main-window > .window-body {
-      flex: 1;
-      min-height: 0;
-      margin: 0;
-      padding: 0;
-      overflow-y: auto;
-      scroll-behavior: smooth;
-      background: #ece9d8;
-    }
-
-    .toolbar {
-      display: flex;
-      flex-shrink: 0;
-      flex-wrap: wrap;
-      justify-content: flex-start;
-      gap: 2px;
-      padding: 2px 4px;
-      background: #ece9d8;
-      border-bottom: 1px solid #aaa;
-    }
-
-    .toolbar a {
-      padding: 4px 8px;
-      color: #222;
-      text-decoration: none;
-      border: 1px solid transparent;
-    }
-
-    .toolbar a:hover {
-      background: #dce8f8;
-      border: 1px solid #7da2ce;
-    }
-
-    .content {
-      width: min(900px, 100%);
-      margin: 0 auto;
-      padding: 18px;
-    }
-
-    h2 {
-      margin: 0 0 10px;
-      padding-bottom: 6px;
-      font-size: 19px;
-      color: #37652d;
-      border-bottom: 1px solid #aaa;
-    }
-
-    h3 {
-      margin: 0 0 6px;
-      font-size: 14px;
-      color: #315b25;
-    }
-
-    p {
-      line-height: 1.55;
-    }
-
-    @media (max-width: 600px) {
-      .content {
-        padding: 12px;
+    <style>
+      @font-face {
+        font-family: "BrianneTod";
+        src: url(assets/fonts/BrianneTod.ttf) format("truetype");
+        font-display: swap
       }
-    }
-  </style>
-</head>
 
-<body>
+      @font-face {
+        font-family: "DwarvenTodCraft";
+        src: url(assets/fonts/DwarvenTodCraft.ttf) format("truetype");
+        font-display: swap
+      }
 
-  <div class="window main-window">
+      :root {
+        --body: "BrianneTod", "Comic Sans MS", "Segoe Print", cursive;
+        --title: "DwarvenTodCraft", "Trebuchet MS", Georgia, serif;
+        --ink: #ece9fb;
+        --dim: #b9b5d6;
+        --stone: #7a78b0;
+        --deep: #1d1d2e;
+        --panel: rgba(255, 255, 255, .055);
+        --grass: #b4e26b;
+        --btn-text: #00c400;
+        --btn-hover: #c8ff85;
+        --gold: #ffd966;
+        --link: #8fd3ff;
+        --brown: #8b4a1e;
+      }
 
-    <div class="title-bar">
-      <div class="title-bar-text">
-        Compiling - Plants vs. Zombies Plus Plus
-      </div>
+      * {
+        box-sizing: border-box
+      }
 
-      <div class="title-bar-controls">
-        <button aria-label="Minimize"></button>
-        <button aria-label="Maximize"></button>
-        <button aria-label="Close" onclick="location.href='index.html'"></button>
-      </div>
-    </div>
+      html {
+        scroll-behavior: smooth
+      }
 
-    <nav class="toolbar">
-      <a href="index.html">&larr; Back to PvZ Plus Plus</a>
-      <a href="#windows">Windows</a>
-      <a href="#linux">Linux</a>
-      <a href="https://github.com/ThomasDarkson/PvZPlusPlus">GitHub</a>
+      body {
+        margin: 0;
+        color: var(--ink);
+        font: 23px/1.4 var(--body);
+        background: #21331a url(assets/lawn.jpg) center top/cover fixed;
+        min-height: 100vh;
+      }
+
+      html.night body {
+        background-image: url(assets/lawn_night.png)
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: linear-gradient(rgba(10, 14, 30, .55), rgba(10, 14, 30, .8));
+        z-index: -1
+      }
+
+      a {
+        color: var(--link)
+      }
+
+      a:hover {
+        color: #fff
+      }
+
+      strong {
+        color: #fff
+      }
+
+      code {
+        font: .82em Consolas, "Lucida Console", monospace;
+        padding: 1px 6px;
+        background: #12121f;
+        border: 1px solid #55557f;
+        border-radius: 4px;
+        color: var(--gold);
+        overflow-wrap: anywhere
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      .btn,
+      .go,
+      summary {
+        font-family: var(--title);
+        font-weight: 400;
+        letter-spacing: .03em
+      }
+
+      .btn {
+        display: inline-block;
+        height: 46px;
+        line-height: 40px;
+        padding: 0;
+        margin: 0;
+        cursor: pointer;
+        border: 0 solid transparent;
+        border-width: 0 35px 0 36px;
+        border-image: url(assets/btn.png) 0 35 0 36 fill / 0 35px 0 36px stretch;
+        color: var(--btn-text);
+        text-decoration: none;
+        text-shadow: 0 2px 0 #0b2a05;
+        font-size: 19px;
+        white-space: nowrap;
+      }
+
+      .btn:hover,
+      .btn:focus-visible {
+        border-image-source: url(assets/btn-down.png);
+        color: var(--btn-hover);
+        outline: none;
+        transform: translateY(1px)
+      }
+
+      .nav .btn,
+      .feature-links .btn {
+        height: 34px;
+        line-height: 31px;
+        font-size: 14px;
+        border-width: 0 26px 0 26px;
+        border-image-width: 0 26px 0 26px
+      }
+
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 2px 0;
+        padding: 8px;
+        background: linear-gradient(#0d0d1c, #0d0d1cdd);
+        border-bottom: 3px solid #3b3a63
+      }
+
+      .hero {
+        text-align: center;
+        padding: 24px 16px 6px
+      }
+
+      .hero h1 {
+        margin: 0
+      }
+
+      .stone-logo {
+        width: fit-content;
+        max-width: calc(100% - 20px);
+        margin: 0 auto;
+        border: solid transparent;
+        border-width: 34px 40px 40px 36px;
+        border-image: url(assets/dialog.png) 97 120 112 107 fill / 34px 40px 40px 36px stretch;
+        padding: 0;
+      }
+
+      .logo {
+        display: block;
+        margin: 0 auto;
+        max-width: min(520px, 92%);
+        max-height: 220px;
+        width: auto;
+        height: auto;
+        filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .55))
+      }
+
+      .hero p {
+        margin: 10px auto 0;
+        max-width: 680px;
+        font-size: 26px;
+        text-shadow: 0 2px 6px #000;
+        color: #fff
+      }
+
+      .stone {
+        position: relative;
+        width: min(1300px, calc(100% - 20px));
+        margin: 62px auto 40px;
+        border: solid transparent;
+        border-width: 54px 66px 62px 59px;
+        border-image: url(assets/dialog.png) 97 120 112 107 fill / 54px 66px 62px 59px stretch;
+        padding: 6px 4px 0;
+      }
+
+      .stone::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: -100px;
+        width: 187px;
+        height: 64px;
+        transform: translateX(-50%);
+        background: url(assets/skull.png) no-repeat center/contain;
+        filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .5))
+      }
+
+      .content {
+        padding: 0
+      }
+
+      section {
+        margin: 0 0 34px;
+        scroll-margin-top: 70px
+      }
+
+      h2 {
+        display: block;
+        width: fit-content;
+        max-width: 100%;
+        min-height: 46px;
+        margin: 0 auto 18px;
+        padding: 0;
+        text-align: center;
+        font-size: 28px;
+        line-height: 44px;
+        color: var(--gold);
+        text-shadow: 0 2px 0 #000;
+        border: solid transparent;
+        border-width: 0 35px 0 36px;
+        border-image: url(assets/btn.png) 0 35 0 36 fill / 0 35px 0 36px stretch;
+      }
+
+      h3 {
+        margin: 0 0 6px;
+        font-size: 21px;
+        color: var(--grass)
+      }
+
+      h4 {
+        margin: 14px 0 2px;
+        font-size: 17px;
+        color: var(--gold)
+      }
+
+      p {
+        margin: 0 0 12px
+      }
+
+      a {
+        color: var(--link)
+      }
+
+      pre {
+        margin: 8px 0 14px;
+        padding: 10px 14px;
+        background: #12121f;
+        border: 2px solid #4b4a7c;
+        border-radius: 8px;
+        overflow-x: auto;
+        font-size: 18px;
+        line-height: 1.4
+      }
+
+      pre code {
+        padding: 0;
+        border: none;
+        background: none;
+        overflow-wrap: normal;
+        font-size: 1em
+      }
+
+      .content ul {
+        margin: 6px 0 14px;
+        padding-left: 24px;
+        line-height: 1.5
+      }
+
+      .content ul ul {
+        margin: 2px 0 4px
+      }
+
+      h3 {
+        scroll-margin-top: 70px;
+        margin-top: 22px
+      }
+
+      .note {
+        margin: 14px 0;
+        padding: 2px 6px 0;
+        background: none;
+        border-radius: 0;
+        border: solid transparent;
+        border-width: 18px 22px 22px 20px;
+        border-image: url(assets/dialog.png) 97 120 112 107 fill / 18px 22px 22px 20px stretch;
+      }
+
+      .panel-note {
+        color: var(--dim)
+      }
+
+      @media (max-width:640px) {
+        body {
+          font-size: 21px
+        }
+
+        .stone {
+          margin-top: 56px;
+          border-width: 34px 40px 40px 36px;
+          border-image-width: 34px 40px 40px 36px;
+          padding: 0
+        }
+
+        .stone::before {
+          top: -72px;
+          width: 140px;
+          height: 48px
+        }
+
+        h2 {
+          font-size: 24px;
+          border-width: 0 26px;
+          border-image-width: 0 26px;
+          line-height: 42px
+        }
+
+        .nav {
+          position: static
+        }
+
+        pre {
+          font-size: 16px
+        }
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background: radial-gradient(ellipse at center, transparent 50%, rgba(0, 0, 0, .5) 100%)
+      }
+
+      .btn:active {
+        border-image-source: url(assets/btn-down.png);
+        transform: translateY(2px)
+      }
+
+      .download-buttons a:active button {
+        transform: translateY(2px)
+      }
+
+      .to-top {
+        position: fixed;
+        right: 14px;
+        bottom: 14px;
+        z-index: 6;
+        height: 34px;
+        line-height: 31px;
+        font-size: 14px;
+        border-width: 0 26px;
+        border-image-width: 0 26px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity .2s;
+      }
+
+      .to-top.show {
+        opacity: 1;
+        pointer-events: auto
+      }
+
+      .tabs {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 4px;
+        margin: 20px 0 14px;
+        scroll-margin-top: 70px
+      }
+
+      button.btn {
+        appearance: none;
+        -webkit-appearance: none;
+        background: none;
+        font-size: 19px
+      }
+
+      .tab[aria-selected="true"] {
+        border-image-source: url(assets/btn-down.png);
+        color: var(--btn-hover)
+      }
+
+      .tab-panel[hidden] {
+        display: none
+      }
+    </style>
+    <script src="night.js"></script>
+  </head>
+  <body>
+
+    <nav class="nav">
+      <a class="btn" href="index.html">&larr; PvZ Plus Plus</a>
+      <a class="btn" href="#windows">Windows</a>
+      <a class="btn" href="#linux">Linux</a>
+      <a class="btn" href="https://github.com/ThomasDarkson/PvZPlusPlus">GitHub</a>
     </nav>
 
-    <div class="window-body">
+    <div class="stone">
       <main class="content">
 
         <section id="compiling">
           <h2>Compiling</h2>
 
           <p>
-            <em>This is for compiling the PvZ Plus Plus project itself. You don't need to do this if you only want to mod Plants vs. Zombies.</em>
+            <em class="panel-note">This is for compiling the PvZ Plus Plus project itself. You don't need to do this if you only want to mod Plants vs. Zombies.</em>
           </p>
 
           <p>
@@ -210,108 +427,168 @@
           </p>
           <pre><code>cd path/to/PvZ Plus Plus</code></pre>
 
-          <h3 id="windows">Windows</h3>
+          <div class="tabs" role="tablist" aria-label="Operating system">
+            <button type="button" class="btn tab" role="tab" data-tab="windows" aria-controls="windows" aria-selected="true">Windows</button>
+            <button type="button" class="btn tab" role="tab" data-tab="linux" aria-controls="linux" aria-selected="false">Linux</button>
+          </div>
 
-          <p><strong>Requirements:</strong></p>
-          <ul>
-            <li>
-              Latest version of <a href="https://haxe.org/">Haxe</a> and the libraries below
-              <ul>
-                <li><a href="https://lib.haxe.org/p/hxcpp/">hxcpp</a></li>
-                <li><a href="https://lib.haxe.org/p/openfl/">OpenFL</a></li>
-                <li><a href="https://lib.haxe.org/p/lime/">Lime</a></li>
-                <li><a href="https://lib.haxe.org/p/hxcpp_JIT/">hxcpp_JIT</a></li>
-                <li><a href="https://lib.haxe.org/p/HxSysInfo/">HxSysInfo</a></li>
-              </ul>
-            </li>
-            <li>
-              <a href="https://aka.ms/vs/16/release/vs_community.exe">Visual Studio 2019</a>
-              <ul>
-                <li>MSVC v142 - VS 2019 C++ x64/x86 build tools (available in Individual components)</li>
-                <li>Windows 10 SDK (10.0.19041.0) (available in Individual components)</li>
-              </ul>
-            </li>
-            <li>Windows 10 (x64 only) or Windows 11</li>
-          </ul>
+          <div class="tab-panel" id="windows" role="tabpanel">
+            <h3>Windows</h3>
 
-          <h4>Setting up the Haxe libraries</h4>
-          <p>
-            <em>You can skip this step if you know how to set up Haxelib and install the libraries, or if they are already installed.</em>
-          </p>
+            <p><strong>Requirements:</strong></p>
+            <ul>
+              <li>
+                Latest version of <a href="https://haxe.org/">Haxe</a> and the libraries below
+                <ul>
+                  <li><a href="https://lib.haxe.org/p/hxcpp/">hxcpp</a></li>
+                  <li><a href="https://lib.haxe.org/p/openfl/">OpenFL</a></li>
+                  <li><a href="https://lib.haxe.org/p/lime/">Lime</a></li>
+                  <li><a href="https://lib.haxe.org/p/hxcpp_JIT/">hxcpp_JIT</a></li>
+                  <li><a href="https://lib.haxe.org/p/HxSysInfo/">HxSysInfo</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="https://aka.ms/vs/16/release/vs_community.exe">Visual Studio 2019</a>
+                <ul>
+                  <li>MSVC v142 - VS 2019 C++ x64/x86 build tools (available in Individual components)</li>
+                  <li>Windows 10 SDK (10.0.19041.0) (available in Individual components)</li>
+                </ul>
+              </li>
+              <li>Windows 10 (x64 only) or Windows 11</li>
+            </ul>
 
-          <p>
-            After installing Haxe, run Command Prompt <strong>as administrator</strong>
-            and enter this command to set up Haxelib:
-          </p>
-          <pre><code>haxelib setup</code></pre>
+            <h4>Setting up the Haxe libraries</h4>
+            <p>
+              <em>You can skip this step if you know how to set up Haxelib and install the libraries, or if they are already installed.</em>
+            </p>
 
-          <p>It will ask for a path with write access. Leave it blank and press Enter.</p>
+            <p>
+              After installing Haxe, run Command Prompt <strong>as administrator</strong>
+              and enter this command to set up Haxelib:
+            </p>
+            <pre><code>haxelib setup</code></pre>
 
-          <p>
-            After this, installing the libraries is easy. Just enter
-            <code>haxelib install &lt;library&gt;</code>:
-          </p>
-          <pre><code>haxelib install hxcpp
+            <p>It will ask for a path with write access. Leave it blank and press Enter.</p>
+
+            <p>
+              After this, installing the libraries is easy. Just enter
+              <code>haxelib install &lt;library&gt;</code>:
+            </p>
+            <pre><code>haxelib install hxcpp
 haxelib install openfl
 haxelib install lime
 haxelib install hxcpp_JIT
 haxelib install HxSysInfo</code></pre>
 
-          <p>After all of these are installed, run:</p>
-          <pre><code>haxelib run lime setup</code></pre>
+            <p>After all of these are installed, run:</p>
+            <pre><code>haxelib run lime setup</code></pre>
 
-          <p>This will install the <code>lime</code> command, which is needed to build the game.</p>
+            <p>This will install the <code>lime</code> command, which is needed to build the game.</p>
 
-          <p>Now to build the game, run:</p>
-          <pre><code>lime test windows</code></pre>
+            <p>Now to build the game, run:</p>
+            <pre><code>lime test windows</code></pre>
 
-          <p>
-            This will take a while and your CPU usage might spike, because it is compiling the game.
-            After it is done, the game will launch and your executable will be in
-            <code>export\windows\bin\PvZ++.exe</code>.
-          </p>
-
-          <h3 id="linux">Linux</h3>
-
-          <p>
-            On Linux you don't install Haxe or any libraries yourself. The build runs inside a container,
-            so the result runs on any distro with glibc 2.27 or higher.
-          </p>
-
-          <p><strong>Requirements:</strong></p>
-          <ul>
-            <li>Linux x86_64</li>
-            <li><a href="https://docs.docker.com/engine/install/">Docker</a></li>
-            <li><code>python3</code> and <code>flock</code> (<code>util-linux</code>)</li>
-            <li>A few GB of free disk space</li>
-          </ul>
-
-          <div class="note">
-            <strong>Important:</strong> Do not run the build as root. If Docker complains about permissions, follow
-            <a href="https://docs.docker.com/engine/install/linux-postinstall/">Manage Docker as a non-root user</a>.
+            <p>
+              This will take a while and your CPU usage might spike, because it is compiling the game.
+              After it is done, the game will launch and your executable will be in
+              <code>export\windows\bin\PvZ++.exe</code>.
+            </p>
           </div>
 
-          <p>From the repository root, run:</p>
-          <pre><code>bash openfl/tools/build-portable-linux.sh</code></pre>
+          <div class="tab-panel" id="linux" role="tabpanel">
+            <h3>Linux</h3>
 
-          <p>The first run will build Haxe and the game, so it will take some time.</p>
+            <p>
+              On Linux you don't install Haxe or any libraries yourself. The build runs inside a container,
+              so the result runs on any distro with glibc 2.27 or higher.
+            </p>
 
-          <p>
-            When it finishes, your executable will be in <code>export/linux/bin/PvZ++</code>.
-            If the build fails, the previous <code>export/linux/bin</code> is restored.
-          </p>
+            <p><strong>Requirements:</strong></p>
+            <ul>
+              <li>Linux x86_64</li>
+              <li><a href="https://docs.docker.com/engine/install/">Docker</a></li>
+              <li><code>python3</code> and <code>flock</code> (<code>util-linux</code>)</li>
+              <li>A few GB of free disk space</li>
+            </ul>
+
+            <div class="note">
+              <strong>Important:</strong> Do not run the build as root. If Docker complains about permissions, follow
+              <a href="https://docs.docker.com/engine/install/linux-postinstall/">Manage Docker as a non-root user</a>.
+            </div>
+
+            <p>From the repository root, run:</p>
+            <pre><code>bash openfl/tools/build-portable-linux.sh</code></pre>
+
+            <p>The first run will build Haxe and the game, so it will take some time.</p>
+
+            <p>
+              When it finishes, your executable will be in <code>export/linux/bin/PvZ++</code>.
+              If the build fails, the previous <code>export/linux/bin</code> is restored.
+            </p>
+          </div>
         </section>
 
       </main>
     </div>
-  </div>
 
-  <script>
-    document.querySelectorAll('a[href^="http"]').forEach(function (a) {
-      a.target = '_blank';
-      a.rel = 'noopener';
-    });
-  </script>
+    <a class="btn to-top" id="to-top" href="#" aria-label="Back to top">Back to top</a>
 
-</body>
+    <script>
+      (function() {
+        var tabs = [].slice.call(document.querySelectorAll('.tab'));
+        var panels = [].slice.call(document.querySelectorAll('.tab-panel'));
+
+        function show(name, updateUrl) {
+          tabs.forEach(function(t) {
+            t.setAttribute('aria-selected', t.getAttribute('data-tab') === name ? 'true' : 'false');
+          });
+          panels.forEach(function(p) {
+            p.hidden = p.id !== name;
+          });
+          if (updateUrl && history.replaceState) history.replaceState(null, '', '#' + name);
+        }
+        tabs.forEach(function(t) {
+          t.addEventListener('click', function() {
+            show(t.getAttribute('data-tab'), true);
+          });
+        });
+        document.querySelectorAll('a[href="#windows"], a[href="#linux"]').forEach(function(a) {
+          a.addEventListener('click', function(e) {
+            e.preventDefault();
+            show(a.getAttribute('href').slice(1), true);
+            document.querySelector('.tabs').scrollIntoView({
+              behavior: 'smooth'
+            });
+          });
+        });
+        var start = location.hash.slice(1);
+        if (start !== 'windows' && start !== 'linux') {
+          start = /Linux/.test(navigator.userAgent) && !/Android/.test(navigator.userAgent) ? 'linux' : 'windows';
+        }
+        show(start, false);
+      })();
+    </script>
+
+    <script>
+      document.querySelectorAll('a[href^="http"]').forEach(function(a) {
+        a.target = '_blank';
+        a.rel = 'noopener';
+      });
+    </script>
+
+    <script>
+      (function() {
+        var top = document.getElementById('to-top');
+
+        function update() {
+          top.classList.toggle('show', window.scrollY > 600);
+        }
+        window.addEventListener('scroll', update, {
+          passive: true
+        });
+        update();
+      })();
+    </script>
+    <script src="easter-egg.js" defer></script>
+  </body>
 </html>

@@ -1,1026 +1,1851 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Plants vs. Zombies Plus Plus</title>
-  <link rel="icon" type="image/x-icon" href="https://thomasdarkson.com/pvzplusplus/shit_logo.ico">
-
-  <link rel="stylesheet" href="https://unpkg.com/xp.css">
-
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    html,
-    body {
-      margin: 0;
-      padding: 0;
-      height: 100%;
-      overflow: hidden;
-    }
-
-    body {
-      font-size: 13px;
-      color: #222;
-      -webkit-font-smoothing: none;
-    }
-
-    body,
-    body *:not(code) {
-      font-family: "Tahoma", "Pixelated MS Sans Serif", Arial, sans-serif !important;
-    }
-
-    a {
-      color: #245b9e;
-    }
-
-    code {
-      font-family: Consolas, "Lucida Console", "Courier New", monospace;
-      font-size: 1em;
-      padding: 1px 4px;
-      background: #fff;
-      border: 1px solid #aca899;
-      overflow-wrap: anywhere;
-      -webkit-font-smoothing: auto;
-    }
-
-    .toolbar,
-    .main-window > .window-body {
-      zoom: 1.5;
-    }
-
-    .main-window {
-      display: flex;
-      flex-direction: column;
-      width: 100%;
-      height: 100vh;
-      height: 100dvh;
-    }
-
-    .main-window > .title-bar {
-      flex-shrink: 0;
-      border-radius: 0;
-    }
-
-    .main-window > .window-body {
-      flex: 1;
-      min-height: 0;
-      margin: 0;
-      padding: 0;
-      overflow-y: auto;
-      scroll-behavior: smooth;
-      background: #ece9d8;
-    }
-
-    .toolbar {
-      display: flex;
-      flex-shrink: 0;
-      flex-wrap: wrap;
-      justify-content: flex-start;
-      gap: 2px;
-      padding: 2px 4px;
-      background: #ece9d8;
-      border-bottom: 1px solid #aaa;
-    }
-
-    .toolbar a {
-      padding: 4px 8px;
-      color: #222;
-      text-decoration: none;
-      border: 1px solid transparent;
-    }
-
-    .toolbar a:hover {
-      background: #dce8f8;
-      border: 1px solid #7da2ce;
-    }
-
-    .hero {
-      padding: 28px 20px;
-      text-align: center;
-      background: linear-gradient(#669c42, #3e762e);
-      color: white;
-      border-bottom: 2px solid #315b25;
-    }
-
-    .hero h1 {
-      margin: 0;
-      font-size: 34px;
-      text-shadow: 2px 2px #315b25;
-    }
-
-    .logo {
-      display: block;
-      width: auto;
-      height: auto;
-      max-width: min(500px, 100%);
-      max-height: 220px;
-      margin: 0 auto;
-    }
-
-    .hero p {
-      margin: 8px 0 0;
-      font-size: 14px;
-    }
-
-    .content {
-      width: min(900px, 100%);
-      margin: 0 auto;
-      padding: 18px;
-    }
-
-    section {
-      margin-bottom: 25px;
-      scroll-margin-top: 12px;
-    }
-
-    section:last-child {
-      margin-bottom: 0;
-    }
-
-    h2 {
-      margin: 0 0 10px;
-      padding-bottom: 6px;
-      font-size: 19px;
-      color: #37652d;
-      border-bottom: 1px solid #aaa;
-    }
-
-    h3 {
-      margin: 0 0 6px;
-      font-size: 14px;
-      color: #315b25;
-    }
-
-    p {
-      line-height: 1.55;
-    }
-
-    .download {
-      margin-bottom: 25px;
-      padding: 18px;
-      text-align: center;
-      background: #e5edda;
-      border: 1px solid #8ba47b;
-    }
-
-    .download h2 {
-      border: none;
-      margin-bottom: 5px;
-    }
-
-    .download p {
-      margin: 8px 0 15px;
-    }
-
-    .download-buttons {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .download-buttons button {
-      min-width: 125px;
-      font-weight: bold;
-    }
-
-    .requirements {
-      margin-top: 15px;
-      padding: 10px;
-      text-align: left;
-      background: #f8f6ed;
-      border: 1px solid #c5c0ad;
-    }
-
-    .requirements ul {
-      margin: 0;
-      padding-left: 22px;
-      line-height: 1.7;
-    }
-
-    .requirements p {
-      margin: 6px 0 0;
-    }
-
-    .notice {
-      margin-top: 15px;
-      padding: 10px;
-      text-align: left;
-      background: #fff6d8;
-      border: 1px solid #c6a957;
-    }
-
-    .features {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 10px;
-    }
-
-    .feature {
-      padding: 12px;
-      background: #f8f6ed;
-      border: 1px solid #c5c0ad;
-    }
-
-    .feature p {
-      margin: 0;
-      line-height: 1.45;
-    }
-
-    .achievements {
-      margin-top: 10px;
-    }
-
-    .achievements summary {
-      cursor: pointer;
-      font-weight: bold;
-      color: #245b9e;
-    }
-
-    .achievements h4 {
-      margin: 12px 0 2px;
-      font-size: 13px;
-      color: #315b25;
-    }
-
-    .achievements p {
-      margin: 0;
-      line-height: 1.5;
-    }
-
-    .shots {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .shots img {
-      display: block;
-      width: 100%;
-      max-width: 520px;
-      height: auto;
-      margin: 0 auto;
-      border: 1px solid #aca899;
-    }
-
-    .steps {
-      padding-left: 22px;
-      line-height: 1.8;
-    }
-
-    .credits {
-      line-height: 1.8;
-    }
-
-    .changelog details {
-      margin-top: 8px;
-      padding: 8px;
-      background: #f7f6f0;
-      border: 1px solid #aca899;
-    }
-
-    .changelog summary {
-      cursor: pointer;
-      font-weight: bold;
-      color: #245b9e;
-    }
-
-    .changelog h3 {
-      margin: 14px 0 4px;
-      font-size: 14px;
-      color: #315b25;
-    }
-
-    .changelog ul {
-      margin: 4px 0 10px;
-      padding-left: 24px;
-      line-height: 1.6;
-    }
-
-    .changelog ul ul {
-      margin-top: 2px;
-      margin-bottom: 4px;
-    }
-
-    .download .changelog {
-      margin-top: 15px;
-      text-align: left;
-    }
-
-    .footer {
-      padding: 12px;
-      text-align: center;
-      background: #e8e4d4;
-      border-top: 1px solid #aaa;
-      color: #555;
-    }
-
-    @media (max-width: 600px) {
-      .hero h1 {
-        font-size: 27px;
-      }
-
-      .content {
-        padding: 12px;
-      }
-
-      .features {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .gallery {
-      width: min(760px, 96vw);
-      max-width: none;
-      max-height: none;
-      padding: 0 0 3px;
-      border: none;
-    }
-
-    .gallery:not([open]) {
-      display: none;
-    }
-
-    .gallery::backdrop {
-      background: rgba(0, 0, 0, 0.65);
-    }
-
-    .gallery .window-body {
-      text-align: center;
-    }
-
-    .zoom-view {
-      display: flex;
-      justify-content: center;
-      cursor: zoom-in;
-      user-select: none;
-    }
-
-    .zoom-view.zoomed {
-      cursor: zoom-out;
-    }
-
-    .gallery img {
-      display: block;
-      max-width: none;
-      -webkit-user-drag: none;
-    }
-
-    .zoom-bar {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      margin-top: 8px;
-    }
-
-    .zoom-bar span {
-      min-width: 48px;
-      text-align: center;
-    }
-
-    .gallery-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 8px;
-    }
-  </style>
-</head>
-
-<body>
-
-  <div class="window main-window">
-
-    <div class="title-bar">
-      <div class="title-bar-text">
-        Plants vs. Zombies Plus Plus
-      </div>
-
-      <div class="title-bar-controls">
-        <button aria-label="Minimize"></button>
-        <button aria-label="Maximize"></button>
-        <button aria-label="Close" onclick="location.href='https://thomasdarkson.com'"></button>
-      </div>
-    </div>
-
-    <nav class="toolbar">
-      <a href="https://thomasdarkson.com">&larr; thomasdarkson.com</a>
-      <a href="#about">About</a>
-      <a href="#features">Features</a>
-      <a href="#installation">Installation</a>
-      <a href="#versions">Versions</a>
-      <a href="#changelog">Changelog</a>
-      <a href="#compiling">Compiling</a>
-      <a href="#credits">Credits</a>
-      <a href="https://github.com/ThomasDarkson/PvZPlusPlus">GitHub</a>
-      <a href="https://github.com/ThomasDarkson/pvzplusplus.thomasdarkson.com">GitHub (This website's source code)</a>
-    </nav>
-
-    <div class="window-body">
-
-      <header class="hero">
-        <h1>
-          <img class="logo" src="https://thomasdarkson.com/pvzplusplus/new_shit_logo.png" alt="Plants vs. Zombies Plus Plus">
-        </h1>
-        <p>A mod for Plants vs. Zombies GOTY Edition, with new features and fixes</p>
-      </header>
-
-      <main class="content">
-
-        <section>
-          <h2>Disclaimer</h2>
-
-          <p>
-            PvZ Plus Plus's own code is licensed under the Apache 2.0 license. The license does not cover any game assets.
-          </p>
-
-          <p>
-            <strong>This is a fan project. It is not affiliated with or endorsed by PopCap Games or EA.</strong>
-          </p>
-
-          <p>
-            PvZ Plus Plus doesn't redistribute assets from the GOTY Edition. 
-            However, it <strong>does include some assets from the console editions</strong>, mainly from the PS3 version, plus the cage from the Nintendo DS version for Zombie Trap, and the zombie eating the Xbox 360 gamepad image for the VS Mode from the Xbox 360 version.
-            <br><br>
-            These are needed for features like widescreen, VS Mode and Co-op. 
-            <strong>These assets belong to EA and PopCap Games.</strong> If you are a rights holder and want them removed, please <a href="mailto:thomasdarkson0@gmail.com">contact me</a> and I'll take down the project and cease development.
-          </p>
-        </section>
-
-        <div class="download">
-          <h2>Download Plants vs. Zombies Plus Plus 2.0.1</h2>
-
-          <div class="download-buttons">
-            <a href="https://github.com/ThomasDarkson/PvZPlusPlus/releases/download/2.0.1/PvZ++2.0.1_win_amd64.zip">
-              <button>Download (Windows x64)</button>
-            </a>
-            
-            <a href="https://github.com/ThomasDarkson/PvZPlusPlus/releases/download/2.0.1/PvZ++2.0.1_linux_amd64.zip">
-              <button>Download (Linux x64)</button>
-            </a>
-
-            <a href="https://github.com/ThomasDarkson/PvZPlusPlus">
-              <button>Source Code</button>
-            </a>
-          </div>
-
-          <div class="requirements">
-            <h3>Requirements</h3>
-            <ul>
-              <li>Windows 10 x64 or Windows 11 or Linux x64 <strong>with glibc 2.27 or higher</strong></li>
-              <li>Any GPU that supports DirectX 11 (or OpenGL on Linux)</li>
-              <li>
-                <strong>Legal copy of
-                <a href="https://store.steampowered.com/app/3590/Plants_vs_Zombies_GOTY_Edition/" target="_blank" rel="noopener">Plants vs. Zombies GOTY Edition</a>
-                on Steam</strong>
-              </li>
-            </ul>
-          </div>
-
-          <div class="notice">
-            <strong>Important:</strong>
-            You must own Plants vs. Zombies GOTY Edition on Steam.
-            Other editions are not supported. The game will ask for
-            your <code>main.pak</code> file the first time you launch it.
-          </div>
-
-          <div id="latest-changes" class="changelog"></div>
-        </div>
-
-        <section id="about">
-          <h2>About</h2>
-
-          <p>
-            Plants vs. Zombies Plus Plus is a fork of
-            <a href="https://github.com/InLiothixi/stabledecompile">
-              stabledecompile
-            </a>,
-            aimed to make modding Plants vs. Zombies easier with Just-in-Time compilation.
-          </p>
-
-          <p>
-            Basically, you can edit the source code of the game without having to install any C++ building tools, the code is compiled when you start the game. 
-          </p>
-
-          <p>
-            The game is also not dependent on <code>.pak</code> files, so you can edit the assets without extracting and repacking .pak files.  
-          </p>
-        </section>
-
-        <section id="features">
-          <h2>Features</h2>
-
-          <div class="features">
-
-            <div class="feature">
-              <h3>Easier Modding</h3>
-              <p>
-                The game's code is compiled at startup. This means you can edit the game's code<br>without rebuilding the whole game or needing to install C++ building tools.<br>The game uses C++, and the C++ standard is raised to C++23.
-                
-                <br><br>
-                The source code of the game is in <code>pvz-src/</code>.
-                <br><br>
-                The original game's assets are in main.pak, which you need to extract and repack to make any changes to it. PvZ Plus Plus extracts the assets from the main.pak you provide from your legal copy, and you can edit the assets directly. 
-                <br>
-                The extracted assets are in <code>game-data\imported-assets</code>.
-              </p>
-            </div>
-
-            <div class="feature">
-              <h3>Full Widescreen</h3>
-              <p>PvZ Plus Plus supports full widescreen for all screens.</p>
-              <div class="shots">
-                <a href="https://thomasdarkson.com/pvzplusplus/widescreen/1.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/widescreen/1.png" alt="Full Widescreen screenshot 1" loading="lazy"></a>
-                <a href="https://thomasdarkson.com/pvzplusplus/widescreen/2.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/widescreen/2.png" alt="Full Widescreen screenshot 2" loading="lazy"></a>
-              </div>
-            </div>
-
-            <div class="feature">
-              <h3>VS and Co-op</h3>
-              <p>
-                The original VS and Co-op experiences are added from the console editions.<br>One player uses the mouse and the other uses a keyboard.<br><br>
-                Co-op mode is extended to normal Adventure levels, so a second player can join in Adventure mode to play.<br>
-                To join Adventure mode as Player 2, while in game, press any button on a controller.
-              </p>
-              <div class="shots">
-                <a href="https://thomasdarkson.com/pvzplusplus/vs/1.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/vs/1.png" alt="VS and Co-op screenshot 1" loading="lazy"></a>
-                <a href="https://thomasdarkson.com/pvzplusplus/vs/2.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/vs/2.png" alt="VS and Co-op screenshot 2" loading="lazy"></a>
-                <a href="https://thomasdarkson.com/pvzplusplus/vs/3.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/vs/3.png" alt="VS and Co-op screenshot 3" loading="lazy"></a>
-                <a href="https://thomasdarkson.com/pvzplusplus/vs/4.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/vs/4.png" alt="VS and Co-op screenshot 3" loading="lazy"></a>
-                <a href="https://thomasdarkson.com/pvzplusplus/coop/1.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/coop/1.png" alt="VS and Co-op screenshot 4" loading="lazy"></a>
-                <a href="https://thomasdarkson.com/pvzplusplus/coop/2.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/coop/2.png" alt="VS and Co-op screenshot 5" loading="lazy"></a>
-                <a href="https://thomasdarkson.com/pvzplusplus/coop/3.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/coop/3.png" alt="VS and Co-op screenshot 6" loading="lazy"></a>
-                
-              </div>
-            </div>
-
-            <div class="feature">
-              <h3>Extra Mini-games</h3>
-              <p>
-                Heavy Weapon from Xbox 360 / PS3 and Zombie Trap from Nintendo DS are added.
-              </p>
-              <div class="shots">
-                <a href="https://thomasdarkson.com/pvzplusplus/minigames/heavy_weapon.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/minigames/heavy_weapon.png" alt="Extra Mini-games screenshot 1" loading="lazy"></a>
-                <a href="https://thomasdarkson.com/pvzplusplus/minigames/trap.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/minigames/trap.png" alt="Extra Mini-games screenshot 2" loading="lazy"></a>
-              </div>
-            </div>
-
-            <div class="feature">
-              <h3>Full GOTY Support</h3>
-              <p>Full support for Zombatar and GOTY achievements.</p>
-              <div class="shots">
-                <a href="https://thomasdarkson.com/pvzplusplus/zombatar.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/zombatar.png" alt="Full GOTY Support screenshot 1" loading="lazy"></a>
-              </div>
-            </div>
-
-            <div class="feature">
-              <h3>More Achievements</h3>
-              <p>50 additional achievements are added from various platforms, bringing the total to <strong>71</strong>.</p>
-
-              <details class="achievements">
-                <summary>Show all 50 added achievements</summary>
-
-                <h4>iOS and Android (27)</h4>
-                <p>20 Below Zero, Blind Faith, Chilli Free, Chill Out, Diamond Beghouler, Enlightened, Flower Power, Gotcha!, Greenfingers, I, Win, Last Mown Standing, Lawn Mower Man, Lucky Spin, Melon-y Lane, Monster Mash, Peking Express, Pool's Closed, Pyromaniac, Second Life, Shooting Star, Smashing!, Sol Invictus, Sproing! Sproing!, Still Standing, The Stuff of Legends, Wall-Not Attack, Where the Sun Don't Shine</p>
-
-                <h4>Mobile and console (2)</h4>
-                <p>Alive and Planting, Defcorn 5</p>
-
-                <h4>Xbox 360 / PlayStation (7)</h4>
-                <p>Close Shave, Crash of the Titan, Nom Nom Nom, Shopaholic, Soil Your Plants, ZFF's 4 Evr, Versus vs. Versus</p>
-
-                <h4>Nintendo DS / DSiWare (5)</h4>
-                <p>Book Learner, Nebulaphile, Photosensitive, Think Hard, Tough Beans</p>
-
-                <h4>Android, version 0.1.75 (1)</h4>
-                <p>Future Star</p>
-
-                <h4>Endless Edition, China (8)</h4>
-                <p>Purple Card Master 1, Purple Card Master 2, Purple Card Master 3, Purple Card Master 4, Purple Card Master 5, Purple Card Master 6, Purple Card Master 7, Purple Card Master 8</p>
-                
-                
-              </details>
-              <br>
-              A reset feature for achievements is also added. By pressing and holding an achievement, you can reset the achievement so you can reunlock it.
-              <br>(Some achievements cannot be reset.)
-              
-              <div class="shots">
-                <a href="https://thomasdarkson.com/pvzplusplus/achievements/1.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/achievements/1.png" alt="Achievements screenshot 1" loading="lazy"></a>
-                <a href="https://thomasdarkson.com/pvzplusplus/achievements/2.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/achievements/2.png" alt="Achievements screenshot 2" loading="lazy"></a>
-              </div>
-            </div>
-
-            <div class="feature">
-              <h3>Level Selector</h3>
-              <p>A level selector is added, so you can replay any level at any time.</p>
-              <div class="shots">
-                <a href="https://thomasdarkson.com/pvzplusplus/level_selector.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/level_selector.png" alt="Level Selector screenshot 1" loading="lazy"></a>
-              </div>
-            </div>
-
-            <div class="feature">
-              <h3>More Graphics Options</h3>
-              <p>
-                The original game rendered at 800x600. It is safe to say that this is pretty low by today's standards. 
-                <br>PvZ Plus Plus renders the game at 1280x720 by default, and can render up to 8K. 
-                <br>Available resolution options are 1280x720, 1600x900, 1920x1080, 2560x1440, 3840x2160 and 7680x4320. Note that the game is still using assets from the original GOTY edition, so the original low resolution artwork can limit sharpness.
-                <br><br>
-                PvZ Plus Plus features an <strong>FPS Limit</strong> option that supports up to 360 FPS. The game's engine was updated to support high FPS numbers.
-                <br><br>
-                PvZ Plus Plus also features a <strong>Sharpness</strong> slider, which applies a sharpness filter over the whole game. 100% sharpness may make the edges harsh.
-              </p>
-              <div class="shots">
-                <a href="https://thomasdarkson.com/pvzplusplus/new_options.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/new_options.png" alt="Graphics Options screenshot 1" loading="lazy"></a>
-              </div>
-            </div>
-            
-            <div class="feature">
-              <h3>Mystery Sprouts</h3>
-              <p>
-                <a href="https://plantsvszombies.wiki.gg/wiki/Mystery_Sprout" target="_blank">Mystery sprouts</a> from the mobile versions are added to the game. 
-                <br>Since the GOTY edition didn't have micro-transactions, their prices are reduced and the limit of one sprout per day is removed.<br>
-                You can't buy any Mystery Sprout if you don't have any space in your garden (you also can't buy Gold Mystery Sprout if you have space but have every unique Zen Garden plant).
-                <br><br>
-                
-                <table>
-                  <tr>
-                    <th>Type</th>
-                    <th>Cost</th>
-                    <th>Reward</th>
-                  </tr>
-                  <tr>
-                    <td>Mystery Sprout</td>
-                    <td>2500$</td>
-                    <td>Gives you a random plant for your Zen Garden</td>
-                  </tr>
-                  <tr>
-                    <td>Bronze Mystery Sprout</td>
-                    <td>5000$</td>
-                    <td>Gives you a random plant for your Zen Garden, 25% chance it is a plant that you don't have in your garden</td>
-                  </tr>
-                  <tr>
-                    <td>Silver Mystery Sprout</td>
-                    <td>7500$</td>
-                    <td>Gives you a random plant for your Zen Garden, 50% chance it is a plant that you don't have in your garden</td>
-                  </tr>
-                  <tr>
-                    <td>Gold Mystery Sprout</td>
-                    <td>10000$</td>
-                    <td>Gives you a random plant for your Zen Garden, guaranteed to be a plant you don't have in your garden</td>
-                  </tr>
-                </table>
-              </p>
-              <div class="shots">
-                <a href="https://thomasdarkson.com/pvzplusplus/zen_garden.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/zen_garden.png" alt="Shop screenshot 1" loading="lazy"></a>
-              </div>
-            </div>
-
-            <div class="feature">
-              <h3>Extended Almanac</h3>
-              <div>
-                The Suburban Almanac now shows:
-                <ul>
-                  <li>Plants' and zombies' health</li>
-                  <li>Their special ability</li>
-                  <li>Their range</li>
-                </ul>
-              </div>
-              <div class="shots">
-                <a href="https://thomasdarkson.com/pvzplusplus/almanac/1.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/almanac/1.png" alt="Extended Almanac screenshot 1" loading="lazy"></a>
-                <a href="https://thomasdarkson.com/pvzplusplus/almanac/2.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/almanac/2.png" alt="Extended Almanac screenshot 2" loading="lazy"></a>
-              </div>
-            </div>
-
-            <div class="feature">
-              <h3>Limbo Page</h3>
-              <p>The Limbo section is available on the mini-games and survival page, containing unused mini-games and survival modes from the original game.</p>
-              <div class="shots">
-                <a href="https://thomasdarkson.com/pvzplusplus/limbo/1.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/limbo/1.png" alt="Limbo Page screenshot 1" loading="lazy"></a>
-                <a href="https://thomasdarkson.com/pvzplusplus/limbo/2.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/limbo/2.png" alt="Limbo Page screenshot 2" loading="lazy"></a>
-              </div>
-
-              <details class="achievements">
-                <summary>Click to Show More Images</summary>
-                <div class="shots">
-                  <a href="https://thomasdarkson.com/pvzplusplus/limbo/3.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/limbo/3.png" alt="Limbo Page screenshot 3" loading="lazy"></a>
-                  <a href="https://thomasdarkson.com/pvzplusplus/limbo/4.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/limbo/4.png" alt="Limbo Page screenshot 4" loading="lazy"></a>
-                  <a href="https://thomasdarkson.com/pvzplusplus/limbo/5.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/limbo/5.png" alt="Limbo Page screenshot 5" loading="lazy"></a>
-                  <a href="https://thomasdarkson.com/pvzplusplus/limbo/6.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/limbo/6.png" alt="Limbo Page screenshot 6" loading="lazy"></a>
-                </div>
-              </details>
-            </div>
-
-          </div>
-        </section>
-
-        <section id="installation">
-          <h2>Installation</h2>
-
-          <ol class="steps">
-            <li>
-              Download the latest release.
-            </li>
-            <li>Extract the ZIP file anywhere.</li>
-            <li>Run <code>PvZ++.exe</code> (<code>PvZ++</code> on Linux).</li>
-            <li>
-              When prompted, select <code>main.pak</code>
-              from your Steam GOTY installation.<br>
-              
-              The <code>main.pak</code> is usually located at <code>C:\Program Files (x86)\Steam\steamapps\common\Plants Vs Zombies\main.pak</code> on Windows.<br>
-              The Linux directory can be one of these:
-              <ul>
-                <li><code>~/.local/share/Steam/steamapps/common/Plants Vs Zombies/main.pak</code></li>
-                <li><code>~/.steam/steam/steamapps/common/Plants Vs Zombies/main.pak</code></li>
-                <li><code>~/.var/app/com.valvesoftware.Steam/.local/share/Steam/steamapps/common/Plants Vs Zombies/main.pak</code></li>
-              </ul>
-            </li>
-            <li>Wait for the game to compile, then play.</li>
-          </ol>
-        </section>
-
-        <section id="versions">
-          <h2>All Versions</h2>
-
-          <ul class="steps">
-            <li>
-              <strong>2.0.1</strong> (latest) -
-              <a href="https://github.com/ThomasDarkson/PvZPlusPlus/releases/download/2.0.1/PvZ++2.0.1_win_amd64.zip">Download Windows x64</a> ·
-              <a href="https://github.com/ThomasDarkson/PvZPlusPlus/releases/download/2.0.1/PvZ++2.0.1_linux_amd64.zip">Download Linux x64</a> ·
-              <a href="https://github.com/ThomasDarkson/PvZPlusPlus/releases/tag/2.0.1">Release page</a>
-            </li>
-            <li>
-              2.0.0 -
-              <a href="https://github.com/ThomasDarkson/PvZPlusPlus/releases/download/2.0.0/PvZ++2.0.0_win_amd64.zip">Download Windows x64</a> ·
-              <a href="https://github.com/ThomasDarkson/PvZPlusPlus/releases/download/2.0.0/PvZ++2.0.0_linux_amd64.zip">Download Linux x64</a> ·
-              <a href="https://github.com/ThomasDarkson/PvZPlusPlus/releases/tag/2.0.0">Release page</a>
-            </li>
-            <li>
-              1.0.0 -
-              <a href="https://github.com/ThomasDarkson/PvZPlusPlus/releases/download/1.0.0/PvZ++1.0.0.zip">Download Windows x64</a> ·
-              <a href="https://github.com/ThomasDarkson/PvZPlusPlus/releases/tag/1.0.0">Release page</a>
-            </li>
-          </ul>
-        </section>
-
-        <section id="changelog" class="changelog">
-          <h2>Changelog</h2>
-
-          <details open>
-            <summary>Version 2.0.1</summary>
-
-            <h3>Additions</h3>
-            <ul>
-              <li>Added a new entry to the Report a Bug menu: <code>Also include a ZIP file of your save folder</code></li>
-            </ul>
-
-            <h3>Changes</h3>
-            <ul>
-              <li>The Limbo page is now available by default</li>
-              <li>Adjusted the entries in the options menu so they can fit the menu</li>
-              <li>Improved Crazy Dave's animations</li>
-            </ul>
-
-            <h3>Fixes</h3>
-            <ul>
-              <li>Fixed an issue where the game would freeze on levels such as 4-4, 4-5 and 5-1</li>
-              <li>Fixed an issue where the game would freeze when you click Shop in the seed selection screen</li>
-              <li>Fixed an issue where you would get softlocked in the Zen Garden tutorial</li>
-              <li>Fixed a freeze that occurred after completing Adventure Mode for the first time</li>
-              <li>Fixed an issue where achievements you didn't unlock would show up after you beat a level</li>
-              <li>Fixed an issue where in the mystery sprouts page, if Adventure Mode had not been beaten at least once, it would say Page 5 of 4</li>
-              <li>Fixed an issue where the background would appear black on the screen where a new plant is unlocked</li>
-              <li>Fixed an issue where zombie portraits would appear glitched when returning to the almanac after playing or entering a level (Linux only)</li>
-            </ul>
-          </details>
-
-          <details>
-            <summary>Version 2.0.0</summary>
-
-            <h3>Additions</h3>
-            <ul>
-              <li>Added Linux support</li>
-              <li>Added Mystery Sprouts to Crazy Dave's shop</li>
-              <li>Added support for original GOTY profiles. They're imported automatically, and the user will be asked if they want to overwrite any conflicting profiles</li>
-              <li>Added a <code>Report a bug</code> button in the Options menu</li>
-              <li>Added a press-and-hold feature to reset achievements</li>
-              <li>Added a progress counter to the Achievements menu</li>
-            </ul>
-
-            <h3>Changes</h3>
-            <ul>
-              <li>Replaced SexyAppFramework with SexierAppFramework
-                <ul>
-                  <li><code>Sexy.TodLib</code> → <code>Sexier.TodLib</code></li>
-                  <li><code>namespace Sexy</code> → <code>namespace Sexier</code></li>
-                  <li>All functions that contain <code>sexy</code> in their name have the <code>sexy</code> part renamed to <code>sexier</code></li>
-                </ul>
-              </li>
-              <li>Changed the <code>Window size</code> option to <code>Resolution</code> and added back and forward buttons so you can switch between resolutions more easily</li>
-            </ul>
-
-            <h3>Fixes</h3>
-            <ul>
-              <li>Fixed a freeze happening on World 2 where Crazy Dave asks you to upgrade your seed slot</li>
-              <li>Fixed Gravestone's shadow in Versus Mode</li>
-              <li>Fixed Gravestone producing a brain immediately at the start of a match</li>
-              <li>Fixed a bug where you could get illegal plants in replays of levels 1-1 and 1-4</li>
-              <li>Reduced overall memory usage</li>
-            </ul>
-          </details>
-        </section>
-        
-        
-        <section id="compiling">
-          <h2>Compiling</h2>
-          
-          <i class="compiling"><a href="compiling.html">Please check this section if you want to compile PvZ Plus Plus itself</a></i>
-        </section>
-
-        <section id="credits">
-          <h2>Credits</h2>
-
-          <div class="credits">
-            <strong>
-              <a href="https://thomasdarkson.com">Thomas Darkson</a>
-            </strong>
-            - Creator of PvZ Plus Plus<br>
-
-            <strong>
-              <a href="https://github.com/InLiothixi">InLiothixi</a>
-            </strong>
-            - Made stabledecompile, PvZ Plus Plus wouldn't be possible without it<br>
-
-            <strong>
-              <a href="https://www.ea.com/ea-studios/popcap">PopCap Games</a>
-            </strong>
-            - Made Plants vs. Zombies. The game's code and assets belong to EA and PopCap Games.<br>
-
-            <strong>
-              <a href="https://github.com/HenryJk/PvZWidescreen">
-                PvZWidescreen
-              </a>
-            </strong>
-            - Some of the widescreen assets were taken from this mod<br>
-            
-            <strong>
-              <a href="https://haxe.org">Haxe</a> and <a href="https://www.openfl.org/">OpenFL</a>
-            </strong>
-            - PvZ Plus Plus's code is written in Haxe and uses OpenFL to render the game
-          </div>
-        </section>
-
-      </main>
-
-    </div>
-  </div>
-
-  <dialog class="window gallery" id="gallery">
-    <div class="title-bar">
-      <div class="title-bar-text" id="gallery-title"></div>
-      <div class="title-bar-controls">
-        <button type="button" aria-label="Close" id="gallery-close"></button>
-      </div>
-    </div>
-    <div class="window-body">
-      <div class="zoom-view" id="zoom-view">
-        <img id="gallery-image" src="data:," alt="" draggable="false">
-      </div>
-      <div class="zoom-bar">
-        <button type="button" id="zoom-out" aria-label="Zoom out">&minus;</button>
-        <span id="zoom-level">100%</span>
-        <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
-        <button type="button" id="zoom-reset">Reset</button>
-      </div>
-      <div class="gallery-bar">
-        <button type="button" id="gallery-prev">&lt; Previous</button>
-        <span id="gallery-count"></span>
-        <button type="button" id="gallery-next">Next &gt;</button>
-      </div>
-    </div>
-  </dialog>
-
-  <script>
-    (function () {
-      var latest = document.querySelector('#changelog details');
-      var target = document.getElementById('latest-changes');
-      if (!latest || !target) return;
-
-      var copy = latest.cloneNode(true);
-      copy.open = false;
-      var summary = copy.querySelector('summary');
-      summary.textContent = "What's new in " + summary.textContent.trim().replace('Version', '');
-      target.appendChild(copy);
-    })();
-  </script>
-
-  <script>
-    document.querySelectorAll('a[href^="http"]').forEach(function (a) {
-      a.target = '_blank';
-      a.rel = 'noopener';
-    });
-  </script>
-
-  <script>
-    (function () {
-      var gallery = document.getElementById('gallery');
-      var image = document.getElementById('gallery-image');
-      var title = document.getElementById('gallery-title');
-      var count = document.getElementById('gallery-count');
-      var prev = document.getElementById('gallery-prev');
-      var next = document.getElementById('gallery-next');
-      var links = [];
-      var current = 0;
-
-      function show(i) {
-        current = (i + links.length) % links.length;
-        image.src = links[current].href;
-        image.alt = links[current].querySelector('img').alt;
-        count.textContent = (current + 1) + ' / ' + links.length;
-        prev.disabled = next.disabled = links.length < 2;
-      }
-
-      document.querySelectorAll('.shots a').forEach(function (link) {
-        link.addEventListener('click', function (e) {
-          if (e.ctrlKey || e.metaKey || e.shiftKey) return;
-          e.preventDefault();
-          var feature = link.closest('.feature');
-          links = Array.from(feature.querySelectorAll('.shots a'));
-          title.textContent = feature.querySelector('h3').textContent;
-          show(links.indexOf(link));
-          gallery.showModal();
-          layout();
-        });
-      });
-
-      var view = document.getElementById('zoom-view');
-      var level = document.getElementById('zoom-level');
-      var scale = 1, MIN = 0.5, MAX = 3;
-      var BASE_W = 1280;
-      var CHROME_W = 34;
-      var CHROME_H = 160;
-
-      function layout() {
-        if (!gallery.open || !image.naturalWidth) return;
-        var ratio = image.naturalWidth / image.naturalHeight;
-        var maxW = window.innerWidth * 0.96 - CHROME_W;
-        var maxH = window.innerHeight * 0.96 - CHROME_H;
-        var w = Math.min(BASE_W * scale, maxW, maxH * ratio);
-        image.style.width = w + 'px';
-        image.style.height = (w / ratio) + 'px';
-        gallery.style.width = (w + CHROME_W) + 'px';
-        level.textContent = Math.round(scale * 100) + '%';
-        view.classList.toggle('zoomed', scale > 1);
-      }
-
-      function zoomAt(newScale) {
-        scale = Math.max(MIN, Math.min(MAX, newScale));
-        layout();
-      }
-
-      function resetZoom() {
-        zoomAt(1);
-      }
-
-      image.addEventListener('load', layout);
-      window.addEventListener('resize', layout);
-
-      view.addEventListener('wheel', function (e) {
-        e.preventDefault();
-        zoomAt(scale * (e.deltaY < 0 ? 1.15 : 1 / 1.15));
-      }, { passive: false });
-
-      view.addEventListener('click', function () {
-        if (scale > 1) resetZoom(); else zoomAt(1.75);
-      });
-
-      document.getElementById('zoom-in').addEventListener('click', function () { zoomAt(scale * 1.25); });
-      document.getElementById('zoom-out').addEventListener('click', function () { zoomAt(scale / 1.25); });
-      document.getElementById('zoom-reset').addEventListener('click', resetZoom);
-
-      prev.addEventListener('click', function () { show(current - 1); });
-      next.addEventListener('click', function () { show(current + 1); });
-      document.getElementById('gallery-close').addEventListener('click', function () {
-        gallery.close();
-      });
-
-      gallery.addEventListener('click', function (e) {
-        if (e.target === gallery) gallery.close();
-      });
-
-      gallery.addEventListener('keydown', function (e) {
-        if (e.key === 'ArrowLeft') show(current - 1);
-        if (e.key === 'ArrowRight') show(current + 1);
-        if (e.key === '+' || e.key === '=') zoomAt(scale * 1.25);
-        if (e.key === '-') zoomAt(scale / 1.25);
-        if (e.key === '0') resetZoom();
-      });
-    })();
-  </script>
-
-</body>
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Plants vs. Zombies Plus Plus</title>
+		<link rel="icon" type="image/x-icon" href="https://thomasdarkson.com/pvzplusplus/shit_logo.ico">
+		<style>
+			@font-face {
+				font-family: "BrianneTod";
+				src: url(assets/fonts/BrianneTod.ttf) format("truetype");
+				font-display: swap
+			}
+
+			@font-face {
+				font-family: "DwarvenTodCraft";
+				src: url(assets/fonts/DwarvenTodCraft.ttf) format("truetype");
+				font-display: swap
+			}
+
+			:root {
+				--body: "BrianneTod", "Comic Sans MS", "Segoe Print", cursive;
+				--title: "DwarvenTodCraft", "Trebuchet MS", Georgia, serif;
+				--ink: #ece9fb;
+				--dim: #b9b5d6;
+				--stone: #7a78b0;
+				--deep: #1d1d2e;
+				--panel: rgba(255, 255, 255, .055);
+				--grass: #b4e26b;
+				--btn-text: #00c400;
+				--btn-hover: #c8ff85;
+				--gold: #ffd966;
+				--link: #8fd3ff;
+				--brown: #8b4a1e;
+			}
+
+			* {
+				box-sizing: border-box
+			}
+
+			html {
+				scroll-behavior: smooth
+			}
+
+			body {
+				margin: 0;
+				color: var(--ink);
+				font: 23px/1.4 var(--body);
+				background: #21331a url(assets/lawn.jpg) center top/cover fixed;
+				min-height: 100vh;
+			}
+
+			html.night body {
+				background-image: url(assets/lawn_night.png)
+			}
+
+			body::before {
+				content: "";
+				position: fixed;
+				inset: 0;
+				background: linear-gradient(rgba(10, 14, 30, .55), rgba(10, 14, 30, .8));
+				z-index: -1
+			}
+
+			a {
+				color: var(--link)
+			}
+
+			a:hover {
+				color: #fff
+			}
+
+			strong {
+				color: #fff
+			}
+
+			code {
+				font: .82em Consolas, "Lucida Console", monospace;
+				padding: 1px 6px;
+				background: #12121f;
+				border: 1px solid #55557f;
+				border-radius: 4px;
+				color: var(--gold);
+				overflow-wrap: anywhere
+			}
+
+			h1,
+			h2,
+			h3,
+			h4,
+			.btn,
+			.go,
+			summary {
+				font-family: var(--title);
+				font-weight: 400;
+				letter-spacing: .03em
+			}
+
+			.btn {
+				display: inline-block;
+				height: 46px;
+				line-height: 40px;
+				padding: 0;
+				margin: 0;
+				cursor: pointer;
+				border: 0 solid transparent;
+				border-width: 0 35px 0 36px;
+				border-image: url(assets/btn.png) 0 35 0 36 fill / 0 35px 0 36px stretch;
+				color: var(--btn-text);
+				text-decoration: none;
+				text-shadow: 0 2px 0 #0b2a05;
+				font-size: 19px;
+				white-space: nowrap;
+			}
+
+			.btn:hover,
+			.btn:focus-visible {
+				border-image-source: url(assets/btn-down.png);
+				color: var(--btn-hover);
+				outline: none;
+				transform: translateY(1px)
+			}
+
+			.nav .btn,
+			.feature-links .btn {
+				height: 34px;
+				line-height: 31px;
+				font-size: 14px;
+				border-width: 0 26px 0 26px;
+				border-image-width: 0 26px 0 26px
+			}
+
+			.nav {
+				position: sticky;
+				top: 0;
+				z-index: 5;
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: center;
+				gap: 2px 0;
+				padding: 8px;
+				background: linear-gradient(#0d0d1c, #0d0d1cdd);
+				border-bottom: 3px solid #3b3a63
+			}
+
+			.hero {
+				text-align: center;
+				padding: 24px 16px 6px
+			}
+
+			.hero h1 {
+				margin: 0
+			}
+
+			.stone-logo {
+				width: fit-content;
+				max-width: calc(100% - 20px);
+				margin: 0 auto;
+				border: solid transparent;
+				border-width: 34px 40px 40px 36px;
+				border-image: url(assets/dialog.png) 97 120 112 107 fill / 34px 40px 40px 36px stretch;
+				padding: 0;
+			}
+
+			.logo {
+				display: block;
+				margin: 0 auto;
+				max-width: min(820px, 92%);
+				max-height: 420px;
+				width: auto;
+				height: auto;
+				filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .55))
+			}
+
+			.hero p {
+				margin: 10px auto 0;
+				max-width: 680px;
+				font-size: 26px;
+				text-shadow: 0 2px 6px #000;
+				color: #fff
+			}
+
+			.stone {
+				position: relative;
+				width: min(1300px, calc(100% - 20px));
+				margin: 62px auto 40px;
+				border: solid transparent;
+				border-width: 54px 66px 62px 59px;
+				border-image: url(assets/dialog.png) 97 120 112 107 fill / 54px 66px 62px 59px stretch;
+				padding: 6px 4px 0;
+			}
+
+			.stone::before {
+				content: "";
+				position: absolute;
+				left: 50%;
+				top: -100px;
+				width: 187px;
+				height: 64px;
+				transform: translateX(-50%);
+				background: url(assets/skull.png) no-repeat center/contain;
+				filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .5))
+			}
+
+			.content {
+				padding: 0
+			}
+
+			section {
+				margin: 0 0 34px;
+				scroll-margin-top: 70px
+			}
+
+			h2 {
+				display: block;
+				width: fit-content;
+				max-width: 100%;
+				min-height: 46px;
+				margin: 0 auto 18px;
+				padding: 0;
+				text-align: center;
+				font-size: 28px;
+				line-height: 44px;
+				color: var(--gold);
+				text-shadow: 0 2px 0 #000;
+				border: solid transparent;
+				border-width: 0 35px 0 36px;
+				border-image: url(assets/btn.png) 0 35 0 36 fill / 0 35px 0 36px stretch;
+			}
+
+			h3 {
+				margin: 0 0 6px;
+				font-size: 21px;
+				color: var(--grass)
+			}
+
+			h4 {
+				margin: 14px 0 2px;
+				font-size: 17px;
+				color: var(--gold)
+			}
+
+			p {
+				margin: 0 0 12px
+			}
+
+			.download {
+				margin: 0 0 34px;
+				padding: 4px 6px 0;
+				text-align: center;
+				border: solid transparent;
+				border-width: 34px 40px 40px 36px;
+				border-image: url(assets/dialog.png) 97 120 112 107 fill / 34px 40px 40px 36px stretch;
+			}
+
+			.download h2 {
+				display: block;
+				width: auto;
+				min-height: 0;
+				border: 0;
+				border-image: none;
+				margin-bottom: 10px;
+				font-size: 28px;
+				line-height: 1.25
+			}
+
+			.download-buttons {
+				display: flex;
+				justify-content: center;
+				flex-wrap: wrap;
+				gap: 10px
+			}
+
+			.download-buttons a {
+				text-decoration: none
+			}
+
+			.download-buttons button {
+				appearance: none;
+				-webkit-appearance: none;
+				background: transparent;
+				cursor: pointer;
+				min-width: 200px;
+				height: 46px;
+				padding: 0 18px;
+				border: 6px solid transparent;
+				border-image: url(assets/go.png) 10 fill / 6px stretch;
+				color: var(--btn-text);
+				font: 20px/1 var(--title);
+				text-shadow: 0 2px 0 #0b2a05;
+			}
+
+			.download-buttons a:focus-visible {
+				outline: none;
+			}
+
+			.download-buttons a:focus-visible button,
+			.download-buttons button:focus-visible {
+				outline: 2px solid var(--gold);
+				outline-offset: 2px;
+			}
+
+			.download-buttons a:hover button {
+				border-image-source: url(assets/go-glow.png);
+				color: var(--btn-hover)
+			}
+
+			.download-count {
+				display: flex;
+				flex-direction: column;
+				gap: 8px;
+				margin: 0;
+				color: var(--dim);
+				font-size: 22px;
+				text-align: center;
+			}
+
+			.download-count strong {
+				color: var(--gold);
+				font-variant-numeric: tabular-nums;
+				font-size: 1.5em;
+			}
+
+			.download-counter {
+				width: min(720px, 100%);
+				margin: 0 auto 34px;
+				padding: 8px 12px 14px;
+				border: solid transparent;
+				border-width: 18px 22px 22px 20px;
+				border-image: url(assets/dialog.png) 97 120 112 107 fill / 18px 22px 22px 20px stretch;
+			}
+
+			.requirements,
+			.notice {
+				margin-top: 16px;
+				padding: 12px 14px;
+				text-align: left;
+				border-radius: 8px
+			}
+
+			.requirements {
+				background: #00000040;
+				border: 1px solid #a8742f88
+			}
+
+			.requirements ul {
+				margin: 0;
+				padding-left: 22px
+			}
+
+			.requirements h3 {
+				color: var(--gold)
+			}
+
+			.notice {
+				background: #ffd96622;
+				border: 1px solid #ffd96688
+			}
+
+			.features {
+				display: grid;
+				grid-template-columns: minmax(0, 1fr);
+				gap: 14px
+			}
+
+			.feature-links {
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: center;
+				gap: 4px 0;
+				margin: 0 0 16px
+			}
+
+			.feature {
+				scroll-margin-top: 70px;
+				padding: 14px 16px;
+				background: var(--panel);
+				border: 2px solid #4b4a7c;
+				border-radius: 10px
+			}
+
+			.feature p {
+				margin: 0
+			}
+
+			.feature ul {
+				margin: 6px 0 0
+			}
+
+			table {
+				border-collapse: collapse;
+				width: 100%;
+				margin-top: 6px;
+				font-size: 20px
+			}
+
+			th,
+			td {
+				padding: 6px 10px;
+				border: 1px solid #55557f;
+				text-align: left;
+				vertical-align: top
+			}
+
+			th {
+				background: #2c2c4a;
+				color: var(--gold);
+				font-family: var(--title);
+				font-weight: 400;
+				font-size: 15px
+			}
+
+			.shots {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+				gap: 10px;
+				margin-top: 12px
+			}
+
+			.shots a {
+				display: block
+			}
+
+			.shots img,
+			.shots video {
+				display: block;
+				width: 100%;
+				max-width: 520px;
+				height: auto;
+				margin: 0 auto;
+				border: solid transparent;
+				border-width: 14px 17px 16px 15px;
+				border-image: url(assets/dialog.png) 97 120 112 107 fill / 14px 17px 16px 15px stretch;
+				transition: filter .15s, transform .15s
+			}
+
+			.shots a:hover img,
+			.shots a:hover video,
+			.shots a:focus-visible img,
+			.shots a:focus-visible video {
+				filter: drop-shadow(0 0 5px var(--gold));
+				transform: scale(1.015)
+			}
+
+			details {
+				margin-top: 10px
+			}
+
+			summary {
+				cursor: pointer;
+				font-size: 17px;
+				color: var(--grass)
+			}
+
+			summary:hover {
+				color: #fff
+			}
+
+			.changelog details {
+				margin-top: 10px;
+				padding: 10px 14px;
+				background: var(--panel);
+				border: 2px solid #4b4a7c;
+				border-radius: 8px
+			}
+
+			.feature,
+			.changelog details,
+			.requirements,
+			.notice {
+				border: solid transparent;
+				border-width: 18px 22px 22px 20px;
+				border-image: url(assets/dialog.png) 97 120 112 107 fill / 18px 22px 22px 20px stretch;
+				background: none;
+				border-radius: 0;
+				padding: 2px 6px 0;
+			}
+
+			.modifier-header {
+				display: flex;
+				align-items: center;
+				gap: 10px;
+			}
+
+			.modifier-icon {
+				width: 40px;
+				height: 40px;
+				object-fit: contain;
+				flex-shrink: 0;
+			}
+
+			.modifier-header h4 {
+				margin: 0;
+			}
+
+			.features {
+				gap: 6px
+			}
+
+			@media (min-width:900px) {
+				.features {
+					grid-template-columns: repeat(2, minmax(0, 1fr))
+				}
+
+				.feature.wide {
+					grid-column: 1/-1
+				}
+			}
+
+			.changelog h3 {
+				margin: 14px 0 4px
+			}
+
+			.changelog h4 {
+				margin: 10px 0 2px
+			}
+
+			.cl-icon {
+				width: 28px;
+				height: 28px;
+				object-fit: contain;
+				vertical-align: middle
+			}
+
+			.changelog ul {
+				margin: 4px 0 10px;
+				padding-left: 24px
+			}
+
+			.changelog ul ul {
+				margin: 2px 0 4px
+			}
+
+			.download .changelog {
+				text-align: left;
+				margin-top: 16px
+			}
+
+			.steps {
+				padding-left: 24px;
+				line-height: 1.85
+			}
+
+			.credits {
+				line-height: 1.9
+			}
+
+			.gallery {
+				width: min(860px, 96vw);
+				max-width: none;
+				max-height: none;
+				padding: 4px 6px 2px;
+				overflow: visible;
+				border: solid transparent;
+				border-width: 34px 40px 40px 36px;
+				border-image: url(assets/dialog.png) 97 120 112 107 fill / 34px 40px 40px 36px stretch;
+				background: none;
+				color: var(--ink);
+				box-shadow: none;
+			}
+
+			.gallery:not([open]) {
+				display: none
+			}
+
+			.gallery::backdrop {
+				background: rgba(5, 5, 15, .75)
+			}
+
+			.g-head {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				margin-bottom: 8px
+			}
+
+			.g-title {
+				font: 20px var(--title);
+				color: var(--gold)
+			}
+
+			.zoom-view {
+				display: flex;
+				justify-content: center;
+				cursor: zoom-in;
+				user-select: none;
+				overflow: hidden
+			}
+
+			.zoom-view.zoomed {
+				cursor: zoom-out
+			}
+
+			.gallery img,
+			.gallery video {
+				display: block;
+				max-width: none;
+				-webkit-user-drag: none;
+				border-radius: 4px
+			}
+
+			.gallery video {
+				background: #000
+			}
+
+			.gallery [hidden] {
+				display: none
+			}
+
+			.zoom-bar,
+			.gallery-bar {
+				display: flex;
+				align-items: center;
+				gap: 8px;
+				margin-top: 10px
+			}
+
+			.zoom-bar {
+				justify-content: center
+			}
+
+			.gallery-bar {
+				justify-content: space-between
+			}
+
+			.zoom-bar span {
+				min-width: 52px;
+				text-align: center
+			}
+
+			.gallery button {
+				appearance: none;
+				-webkit-appearance: none;
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				height: 34px;
+				margin: 0;
+				padding: 0;
+				cursor: pointer;
+				background: none;
+				border: 0 solid transparent;
+				border-width: 0 26px;
+				border-image: url(assets/btn.png) 0 35 0 36 fill / 0 26px stretch;
+				color: var(--btn-text);
+				text-shadow: 0 2px 0 #0b2a05;
+				font: 15px/1 var(--title);
+				letter-spacing: .03em;
+				white-space: nowrap;
+			}
+
+			.gallery button:hover:not(:disabled),
+			.gallery button:focus-visible {
+				border-image-source: url(assets/btn-down.png);
+				color: var(--btn-hover);
+				outline: none
+			}
+
+			.gallery button:active:not(:disabled) {
+				transform: translateY(1px)
+			}
+
+			.gallery button:disabled {
+				opacity: .4;
+				cursor: default
+			}
+
+			@media (max-width:640px) {
+				body {
+					font-size: 21px
+				}
+
+				.stone {
+					margin-top: 56px;
+					border-width: 34px 40px 40px 36px;
+					border-image-width: 34px 40px 40px 36px;
+					padding: 0
+				}
+
+				.stone::before {
+					top: -72px;
+					width: 140px;
+					height: 48px
+				}
+
+				h2 {
+					font-size: 24px;
+					border-width: 0 26px;
+					border-image-width: 0 26px;
+					line-height: 42px
+				}
+
+				.nav {
+					position: static
+				}
+
+				.download-buttons button {
+					min-width: 0;
+					width: 100%;
+					height: auto;
+					min-height: 46px;
+					padding: 8px 14px;
+					font-size: 18px
+				}
+
+				.download-buttons a {
+					width: 100%
+				}
+
+				.download {
+					padding: 2px 0 0;
+					border-width: 26px 30px 30px 28px;
+					border-image-width: 26px 30px 30px 28px
+				}
+
+				.gallery {
+					border-width: 26px 30px 30px 28px;
+					border-image-width: 26px 30px 30px 28px;
+					padding: 2px 0 0
+				}
+			}
+
+			body::before {
+				content: "";
+				position: fixed;
+				inset: 0;
+				z-index: -1;
+				pointer-events: none;
+				background: radial-gradient(ellipse at center, transparent 50%, rgba(0, 0, 0, .5) 100%)
+			}
+
+			.btn:active {
+				border-image-source: url(assets/btn-down.png);
+				transform: translateY(2px)
+			}
+
+			.download-buttons a:active button {
+				transform: translateY(2px)
+			}
+
+			.to-top {
+				position: fixed;
+				right: 14px;
+				bottom: 14px;
+				z-index: 6;
+				height: 34px;
+				line-height: 31px;
+				font-size: 14px;
+				border-width: 0 26px;
+				border-image-width: 0 26px;
+				opacity: 0;
+				pointer-events: none;
+				transition: opacity .2s;
+			}
+
+			.to-top.show {
+				opacity: 1;
+				pointer-events: auto
+			}
+
+			.ctrl-viewer {
+				margin-top: 12px;
+				text-align: center
+			}
+
+			.ctrl-tabs {
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: center;
+				gap: 4px 0;
+				margin: 0 0 8px
+			}
+
+			.ctrl-tabs .btn {
+				appearance: none;
+				-webkit-appearance: none;
+				background: none;
+				font-family: var(--title);
+				height: 34px;
+				line-height: 31px;
+				font-size: 14px;
+				border-width: 0 26px;
+				border-image-width: 0 26px;
+			}
+
+			.ctrl-tabs .btn.active {
+				border-image-source: url(assets/btn-down.png);
+				color: var(--gold)
+			}
+
+			.ctrl-viewer img {
+				display: block;
+				width: 100%;
+				max-width: 600px;
+				height: auto;
+				margin: 8px auto 0;
+				border: 3px solid #4b4a7c;
+				border-radius: 6px
+			}
+		</style>
+		<script src="night.js"></script>
+	</head>
+	<body>
+
+		<nav class="nav">
+			<a class="btn" href="https://thomasdarkson.com">&larr; thomasdarkson.com</a>
+			<a class="btn" href="#about">About</a>
+			<a class="btn" href="#features">Features</a>
+			<a class="btn" href="#installation">Installation</a>
+			<a class="btn" href="#versions">Versions</a>
+			<a class="btn" href="#changelog">Changelog</a>
+			<a class="btn" href="#compiling">Compiling</a>
+			<a class="btn" href="#credits">Credits</a>
+			<a class="btn" href="https://github.com/ThomasDarkson/PvZPlusPlus">GitHub</a>
+			<a class="btn" href="https://github.com/ThomasDarkson/pvzplusplus.thomasdarkson.com">Website source</a>
+		</nav>
+
+		<header class="hero">
+			<div class="stone-logo">
+				<h1><img class="logo" src="https://thomasdarkson.com/pvzplusplus/new_good_logo.png" alt="Plants vs. Zombies Plus Plus"></h1>
+				<p>A mod for Plants vs. Zombies GOTY Edition, with new features and fixes</p>
+			</div>
+		</header>
+
+		<div class="stone">
+			<main class="content">
+				<section>
+					<h2>Disclaimer</h2>
+
+					<p>
+						PvZ Plus Plus's own code is licensed under the Apache 2.0 license. The license does not cover any game assets.
+					</p>
+
+					<p>
+						<strong>This is a fan project. It is not affiliated with or endorsed by PopCap Games or EA.</strong>
+					</p>
+
+					<p>
+						PvZ Plus Plus doesn't redistribute assets from the GOTY Edition.
+						However, it <strong>does include some assets from the console editions</strong>, mainly from the PS3 version, plus the cage from the Nintendo DS version for Zombie Trap, and the zombie eating the Xbox 360 gamepad image for the VS Mode from the Xbox 360 version.
+						<br><br>
+						These are needed for features like widescreen, VS Mode and Co-op.
+						<strong>These assets belong to EA and PopCap Games.</strong> If you are a rights holder and want them removed, please <a href="mailto:thomasdarkson0@gmail.com">contact me</a> and I'll take down the project and cease development.
+					</p>
+				</section>
+
+				<div class="download">
+					<h2>Download Plants vs. Zombies Plus Plus 3.0.0</h2>
+
+					<div class="download-buttons">
+						<a href="https://github.com/ThomasDarkson/PvZPlusPlus/releases/download/3.0.0/PvZ++3.0.0_win_amd64.zip">
+							<button>Download (Windows x64)</button>
+						</a>
+
+						<a href="https://github.com/ThomasDarkson/PvZPlusPlus/releases/download/3.0.0/PvZ++3.0.0_linux_amd64.zip">
+							<button>Download (Linux x64)</button>
+						</a>
+
+						<a href="https://github.com/ThomasDarkson/PvZPlusPlus">
+							<button>Source Code</button>
+						</a>
+					</div>
+
+					<div class="requirements">
+						<h3>Requirements</h3>
+						<ul>
+							<li>Windows 10 x64 or Windows 11 or Linux x64 <strong>with glibc 2.27 or higher</strong></li>
+							<li>Any GPU that supports DirectX 11 (or OpenGL on Linux)</li>
+							<li>
+								<strong>Legal copy of
+									<a href="https://store.steampowered.com/app/3590/Plants_vs_Zombies_GOTY_Edition/" target="_blank" rel="noopener">Plants vs. Zombies GOTY Edition</a>
+									on Steam</strong>
+							</li>
+						</ul>
+					</div>
+
+					<div class="notice">
+						<strong>Important:</strong>
+						You must own Plants vs. Zombies GOTY Edition on Steam.
+						Other editions are not supported. The game automatically checks the usual Steam install locations
+						for a genuine GOTY <code>main.pak</code>. It will ask you to select the file only if it cannot find
+						and verify one.
+					</div>
+
+					<div id="latest-changes" class="changelog"></div>
+				</div>
+
+				<section class="download-counter" aria-labelledby="download-counter-heading">
+					<h2 id="download-counter-heading">Downloads</h2>
+					<p class="download-count" role="status" aria-live="polite" aria-atomic="true">
+						<span>Total downloads: <strong id="download-total">Loading…</strong></span>
+						<span id="download-period-metric"><span id="download-period-label">Downloads in the last 24 hours:</span> <strong id="download-last-24h">Loading…</strong></span>
+					</p>
+				</section>
+
+				<section id="about">
+					<h2>About</h2>
+
+					<p>
+						Plants vs. Zombies Plus Plus is a fork of
+						<a href="https://github.com/InLiothixi/stabledecompile">
+							stabledecompile
+						</a>,
+						aimed to make modding Plants vs. Zombies easier with Just-in-Time compilation.
+					</p>
+
+					<p>
+						Basically, you can edit the source code of the game without having to install any C++ building tools, the code is compiled when you start the game.
+					</p>
+
+					<p>
+						The game is also not dependent on <code>.pak</code> files, so you can edit the assets without extracting and repacking .pak files.
+					</p>
+				</section>
+
+				<section id="features">
+					<h2>Features</h2>
+
+					<nav class="feature-links" aria-label="Feature shortcuts">
+						<a class="btn" href="#feature-easier-modding">Easier Modding</a>
+						<a class="btn" href="#feature-full-widescreen">Full Widescreen</a>
+						<a class="btn" href="#feature-vs-and-co-op">VS and Co-op</a>
+						<a class="btn" href="#feature-gameplay-modifiers">Gameplay Modifiers</a>
+						<a class="btn" href="#feature-cloudy-day">Cloudy Day</a>
+						<a class="btn" href="#feature-rest-in-piss-mode">Rest in Peace</a>
+						<a class="btn" href="#feature-controller-support">Controller Support</a>
+						<a class="btn" href="#feature-extra-mini-games">Extra Mini-games</a>
+						<a class="btn" href="#feature-full-goty-support">Full GOTY Support</a>
+						<a class="btn" href="#feature-more-achievements">More Achievements</a>
+						<a class="btn" href="#feature-level-selector">Level Selector</a>
+						<a class="btn" href="#feature-more-graphics-options">More Graphics Options</a>
+						<a class="btn" href="#feature-mystery-sprouts">Mystery Sprouts</a>
+						<a class="btn" href="#feature-extended-almanac">Extended Almanac</a>
+						<a class="btn" href="#feature-limbo-page">Limbo Page</a>
+					</nav>
+
+					<div class="features">
+
+						<div class="feature" id="feature-easier-modding">
+							<h3>Easier Modding</h3>
+							<p>
+								The game's code is compiled at startup. This means you can edit the game's code<br>without rebuilding the whole game or needing to install C++ building tools.<br>The game uses C++, and the C++ standard is raised to C++23.
+
+								<br><br>
+								The source code of the game is in <code>pvz-src/</code>.
+								<br><br>
+								The original game's assets are in main.pak, which you need to extract and repack to make any changes to it. PvZ Plus Plus extracts the assets from the main.pak you provide from your legal copy, and you can edit the assets directly.
+								<br>
+								The extracted assets are in <code>game-data\imported-assets</code>.
+							</p>
+						</div>
+
+						<div class="feature" id="feature-full-widescreen">
+							<h3>Full Widescreen</h3>
+							<p>PvZ Plus Plus supports full widescreen for all screens.</p>
+							<div class="shots">
+								<a href="https://thomasdarkson.com/pvzplusplus/widescreen/1.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/widescreen/1.png" alt="Full Widescreen screenshot 1" loading="lazy"></a>
+								<a href="https://thomasdarkson.com/pvzplusplus/widescreen/2.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/widescreen/2.png" alt="Full Widescreen screenshot 2" loading="lazy"></a>
+							</div>
+						</div>
+
+						<div class="feature wide" id="feature-vs-and-co-op">
+							<h3>VS and Co-op</h3>
+							<p>
+								The original VS and Co-op experiences are added from the console editions.<br>One player uses the mouse and the other uses a keyboard.<br><br>
+								Co-op mode is extended to normal Adventure levels, so a second player can join in Adventure mode to play.<br>
+								To join Adventure mode as Player 2, while in game, press any button on a controller.
+							</p>
+							<div class="shots">
+								<a href="https://thomasdarkson.com/pvzplusplus/vs/1.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/vs/1.png" alt="VS and Co-op screenshot 1" loading="lazy"></a>
+								<a href="https://thomasdarkson.com/pvzplusplus/vs/2.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/vs/2.png" alt="VS and Co-op screenshot 2" loading="lazy"></a>
+								<a href="https://thomasdarkson.com/pvzplusplus/vs/3.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/vs/3.png" alt="VS and Co-op screenshot 3" loading="lazy"></a>
+								<a href="https://thomasdarkson.com/pvzplusplus/vs/4.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/vs/4.png" alt="VS and Co-op screenshot 3" loading="lazy"></a>
+								<a href="https://thomasdarkson.com/pvzplusplus/coop/1.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/coop/1.png" alt="VS and Co-op screenshot 4" loading="lazy"></a>
+								<a href="https://thomasdarkson.com/pvzplusplus/coop/2.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/coop/2.png" alt="VS and Co-op screenshot 5" loading="lazy"></a>
+								<a href="https://thomasdarkson.com/pvzplusplus/coop/3.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/coop/3.png" alt="VS and Co-op screenshot 6" loading="lazy"></a>
+
+							</div>
+						</div>
+
+						<div class="feature wide" id="feature-gameplay-modifiers">
+							<h3>Gameplay Modifiers</h3>
+							<p>
+								Plants vs. Zombies Plus Plus includes 11 gameplay modifiers that change the game substantially.
+
+								<br>Note: <strong>Gameplay Modifiers do not affect Versus Mode and Co-op Levels.</strong>
+							</p>
+
+							<div class="modifier-header">
+								<img src="https://thomasdarkson.com/pvzplusplus/changelog/zen_gardenglove.png" alt="" class="modifier-icon">
+								<h4>Gardening Gloves</h4>
+							</div>
+
+							This modifier replaces the Shovel with the Gardening Gloves. You can't remove plants, but you can move them around as you wish.
+
+							<div class="shots">
+								<a href="assets/videos/glove.webm" muted autoplay loop playsinline aria-label="Glove video">
+									<video src="assets/videos/glove.webm#t=0.5" muted autoplay loop playsinline preload="metadata"></video>
+								</a>
+							</div>
+
+							<h4>Sun Magnet</h4>
+							Automatically collects all sun on screen.
+
+							<div class="shots">
+								<a href="assets/videos/magnet.webm" muted autoplay loop playsinline aria-label="Glove video">
+									<video src="assets/videos/magnet.webm#t=0.5" muted autoplay loop playsinline preload="metadata"></video>
+								</a>
+							</div>
+
+							<h4>Fog Everywhere</h4>
+							Puts fog in every level, including mini-games and other survival modes.
+
+							<div class="shots">
+								<a href="https://thomasdarkson.com/pvzplusplus/modifiers/fog.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/modifiers/fog.png" alt="Fog modifier screenshot 1" loading="lazy"></a>
+							</div>
+
+							<h4>No Lawnmowers</h4>
+							Removes all lawnmowers, pool cleaners and roof cleaners in every level.
+
+							<div class="shots">
+								<a href="https://thomasdarkson.com/pvzplusplus/modifiers/no_lawnmowers.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/modifiers/no_lawnmowers.png" alt="No Lawnmowers screenshot 1" loading="lazy"></a>
+							</div>
+
+							<h4>No Utilities</h4>
+							Removes Shovel, Gardening Gloves, Chocolate and Butter so you cannot interact with your plants after planting them.
+
+							<div class="shots">
+								<a href="https://thomasdarkson.com/pvzplusplus/modifiers/no_utilities.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/modifiers/no_utilities.png" alt="No Utilities screenshot 1" loading="lazy"></a>
+							</div>
+
+							<div class="modifier-header">
+								<img src="https://thomasdarkson.com/pvzplusplus/changelog/chocolate.png" alt="" class="modifier-icon">
+								<h4>Chocolate</h4>
+							</div>
+
+							This modifier replaces the Shovel with Chocolate. If you feed Chocolate to a plant, they will get a 50% speed boost for 4 seconds.
+							<br>If the plant is a shooter plant, they shoot 50% faster. Chomper will chew zombies 50% faster.
+							<br>Chocolate has a 24 second cooldown, and feeding it to some plants may do nothing (for example, pumpkin).
+
+							<div class="shots">
+								<a href="assets/videos/chocolate.webm" muted autoplay loop playsinline aria-label="Glove video">
+									<video src="assets/videos/chocolate.webm" muted autoplay loop playsinline preload="metadata"></video>
+								</a>
+							</div>
+
+							<h4>No Sun Drops</h4>
+							Disables natural sun drops in day levels. Sunflowers and sunshrooms are unaffected.
+
+							<h4>Butter</h4>
+							Replaces Shovel with Butter. Butter stuns zombies for 4 seconds.
+
+							<div class="shots">
+								<a href="assets/videos/butter.webm" muted autoplay loop playsinline aria-label="Glove video">
+									<video src="assets/videos/butter.webm" muted autoplay loop playsinline preload="metadata"></video>
+								</a>
+							</div>
+
+							<h4>Zombie HP Multiplier</h4>
+							Multiplies all zombies' HP by 1x to 10x. <strong>This modifier does not apply to I, Zombie levels.</strong>
+
+							<div class="shots">
+								<a href="assets/videos/hp.webm" muted autoplay loop playsinline aria-label="Glove video">
+									<video src="assets/videos/hp.webm" muted autoplay loop playsinline preload="metadata"></video>
+								</a>
+							</div>
+
+							<h4>Zombie Speed Multiplier</h4>
+							Multiplies all zombies' walking speed by 1x to 10x. <strong>This modifier does not apply to I, Zombie levels.</strong>
+
+							<div class="shots">
+								<a href="assets/videos/speed.webm" muted autoplay loop playsinline aria-label="Glove video">
+									<video src="assets/videos/speed.webm" muted autoplay loop playsinline preload="metadata"></video>
+								</a>
+							</div>
+
+							<h4>Seed Slots</h4>
+							Allows you to change your maximum seed slot count. <strong>This modifier is not available if you only have 6 seed slots.</strong>
+							<br>Minimum is 6, maximum is the seed slots you currently have.
+
+							<div class="shots">
+								<a href="https://thomasdarkson.com/pvzplusplus/modifiers/chaos.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/modifiers/chaos.png" alt="Chaos screenshot 1" loading="lazy"></a>
+							</div>
+						</div>
+
+						<div class="feature wide" id="feature-cloudy-day">
+							<h3>Cloudy Day</h3>
+							<p>
+								All 13 Cloudy Day levels from Plants vs. Zombies Replanted is implemented.<br>It unlocks after Level 4-10, has 12 normal and 1 Endless level.<br>
+								More information about Cloudy Day mode can be found <a href="https://plantsvszombies.wiki.gg/wiki/Cloudy_Day">here</a>.
+							</p>
+							<div class="shots">
+								<a href="assets/videos/cloudy.webm" aria-label="Cloudy video">
+									<video src="assets/videos/cloudy.webm#t=0.5" muted autoplay loop playsinline preload="metadata"></video>
+								</a>
+
+								<a href="https://thomasdarkson.com/pvzplusplus/cloudy_day/selector.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/cloudy_day/selector.png" alt="Cloudy Day screenshot 1" loading="lazy"></a>
+							</div>
+						</div>
+
+						<div class="feature wide" id="feature-rest-in-piss-mode">
+							<h3>Rest in Peace Mode</h3>
+							<p>
+								Rest in Peace mode is added from Plants vs. Zombies Replanted. If you lose in a level, you go back to the beginning.<br>You also get one random lawnmover per level.<br>
+								It unlocks after beating Adventure Mode and it can be toggled from the Level Selector.
+							</p>
+							<div class="shots">
+								<a href="https://thomasdarkson.com/pvzplusplus/rest_in_piss/1.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/rest_in_piss/1.png" alt="RIP screenshot 1" loading="lazy"></a>
+								<a href="https://thomasdarkson.com/pvzplusplus/rest_in_piss/2.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/rest_in_piss/2.png" alt="RIP screenshot 2" loading="lazy"></a>
+							</div>
+						</div>
+
+						<div class="feature wide" id="feature-controller-support">
+							<h3>Full Controller Support</h3>
+							<p>
+								Controllers are fully supported, both via Bluetooth and USB.<br>
+
+								PvZ Plus Plus aims to retain the original experience even when you're playing with a controller.
+								Instead of using traditional gamepad controls, you move the cursor, letting you click, hold items, and even hit Escape to go back.
+								It works in menus too!
+								<br>
+
+								Versus Mode and Co-op also support controllers, though they use a different control scheme.
+								You can check the controls below.
+							</p>
+
+							<div class="ctrl-viewer" id="ctrl-viewer">
+								<div class="ctrl-tabs" role="group" aria-label="Gamepad">
+									<button type="button" class="btn" data-pad="xbox">Xbox</button>
+									<button type="button" class="btn" data-pad="playstation">PlayStation</button>
+								</div>
+								<div class="ctrl-tabs" role="group" aria-label="Control scheme">
+									<button type="button" class="btn" data-scheme="one-player">One Player</button>
+									<button type="button" class="btn" data-scheme="versus">Versus</button>
+									<button type="button" class="btn" data-scheme="co-op">Co-op</button>
+									<button type="button" class="btn" data-scheme="player-two">Player Two</button>
+								</div>
+								<img id="ctrl-img" src="assets/controls/controls_help_xbox_oneplayer.png" alt="Xbox controller, One Player controls">
+							</div>
+
+							<div class="shots">
+								<a href="assets/videos/controls1.webm" aria-label="Cloudy video">
+									<video src="assets/videos/controls1.webm#t=0.5" muted autoplay loop playsinline preload="metadata"></video>
+								</a>
+								<a href="assets/videos/controls2.webm" aria-label="Cloudy video">
+									<video src="assets/videos/controls2.webm#t=0.5" muted autoplay loop playsinline preload="metadata"></video>
+								</a>
+							</div>
+						</div>
+
+						<div class="feature" id="feature-extra-mini-games">
+							<h3>Extra Mini-games</h3>
+							<p>
+								Heavy Weapon from Xbox 360 / PS3 and Zombie Trap from Nintendo DS are added.
+							</p>
+							<div class="shots">
+								<a href="https://thomasdarkson.com/pvzplusplus/minigames/heavy_weapon.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/minigames/heavy_weapon.png" alt="Extra Mini-games screenshot 1" loading="lazy"></a>
+								<a href="https://thomasdarkson.com/pvzplusplus/minigames/trap.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/minigames/trap.png" alt="Extra Mini-games screenshot 2" loading="lazy"></a>
+							</div>
+						</div>
+
+						<div class="feature" id="feature-full-goty-support">
+							<h3>Full GOTY Support</h3>
+							<p>Full support for Zombatar and GOTY achievements.</p>
+							<div class="shots">
+								<a href="https://thomasdarkson.com/pvzplusplus/zombatar.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/zombatar.png" alt="Full GOTY Support screenshot 1" loading="lazy"></a>
+							</div>
+						</div>
+
+						<div class="feature wide" id="feature-more-achievements">
+							<h3>More Achievements</h3>
+							<p>54 additional achievements are added from various platforms, bringing the total to <strong>75</strong>.</p>
+
+							<details class="achievements">
+								<summary>Show all 54 added achievements</summary>
+
+								<h4>iOS and Android (27)</h4>
+								<p>20 Below Zero, Blind Faith, Chilli Free, Chill Out, Diamond Beghouler, Enlightened, Flower Power, Gotcha!, Greenfingers, I, Win, Last Mown Standing, Lawn Mower Man, Lucky Spin, Melon-y Lane, Monster Mash, Peking Express, Pool's Closed, Pyromaniac, Second Life, Shooting Star, Smashing!, Sol Invictus, Sproing! Sproing!, Still Standing, The Stuff of Legends, Wall-Not Attack, Where the Sun Don't Shine</p>
+
+								<h4>Mobile and console (2)</h4>
+								<p>Alive and Planting, Defcorn 5</p>
+
+								<h4>Xbox 360 / PlayStation (7)</h4>
+								<p>Close Shave, Crash of the Titan, Nom Nom Nom, Shopaholic, Soil Your Plants, ZFF's 4 Evr, Versus vs. Versus</p>
+
+								<h4>Nintendo DS / DSiWare (5)</h4>
+								<p>Book Learner, Nebulaphile, Photosensitive, Think Hard, Tough Beans</p>
+
+								<h4>Replanted (3)</h4>
+								<p>Final Rest, Life Well Lived, Cloud Cover</p>
+
+								<h4>Android, version 0.1.75 (1)</h4>
+								<p>Future Star</p>
+
+								<h4>Endless Edition, China (8)</h4>
+								<p>Purple Card Master 1, Purple Card Master 2, Purple Card Master 3, Purple Card Master 4, Purple Card Master 5, Purple Card Master 6, Purple Card Master 7, Purple Card Master 8</p>
+
+								<h4>Original (1)</h4>
+								<p>You Cannot Stop Me</p>
+							</details>
+							<br>
+							A reset feature for achievements is also added. By pressing and holding an achievement, you can reset the achievement so you can reunlock it.
+							<br>(Some achievements cannot be reset.)
+
+							<div class="shots">
+								<a href="https://thomasdarkson.com/pvzplusplus/achievements/11.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/achievements/11.png" alt="Achievements screenshot 1" loading="lazy"></a>
+								<a href="https://thomasdarkson.com/pvzplusplus/achievements/22.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/achievements/22.png" alt="Achievements screenshot 2" loading="lazy"></a>
+							</div>
+						</div>
+
+						<div class="feature" id="feature-level-selector">
+							<h3>Level Selector</h3>
+							<p>A level selector is added, so you can replay any level at any time.</p>
+							<div class="shots">
+								<a href="https://thomasdarkson.com/pvzplusplus/new_level_selector.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/new_level_selector.png" alt="Level Selector screenshot 1" loading="lazy"></a>
+							</div>
+						</div>
+
+						<div class="feature" id="feature-more-graphics-options">
+							<h3>More Graphics Options</h3>
+							<p>
+								The original game rendered at 800x600. It is safe to say that this is pretty low by today's standards.
+								<br>PvZ Plus Plus renders the game at 1280x720 by default, and can render up to 8K.
+								<br>Available resolution options are 1280x720, 1600x900, 1920x1080, 2560x1440, 3840x2160 and 7680x4320. Note that the game is still using assets from the original GOTY edition, so the original low resolution artwork can limit sharpness.
+								<br><br>
+								PvZ Plus Plus features an <strong>FPS Limit</strong> option that supports up to 360 FPS. The game's engine was updated to support high FPS numbers.
+								<br><br>
+								PvZ Plus Plus also features a <strong>Sharpness</strong> slider, which applies a sharpness filter over the whole game. 100% sharpness may make the edges harsh.
+							</p>
+							<div class="shots">
+								<a href="https://thomasdarkson.com/pvzplusplus/newer_options.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/newer_options.png" alt="Graphics Options screenshot 1" loading="lazy"></a>
+							</div>
+						</div>
+
+						<div class="feature wide" id="feature-mystery-sprouts">
+							<h3>Mystery Sprouts</h3>
+							<p>
+								<a href="https://plantsvszombies.wiki.gg/wiki/Mystery_Sprout" target="_blank">Mystery sprouts</a> from the mobile versions are added to the game.
+								<br>Since the GOTY edition didn't have micro-transactions, their prices are reduced and the limit of one sprout per day is removed.<br>
+								You can't buy any Mystery Sprout if you don't have any space in your garden (you also can't buy Gold Mystery Sprout if you have space but have every unique Zen Garden plant).
+								<br><br>
+
+							<table>
+								<tr>
+									<th>Type</th>
+									<th>Cost</th>
+									<th>Reward</th>
+								</tr>
+								<tr>
+									<td>Mystery Sprout</td>
+									<td>2500$</td>
+									<td>Gives you a random plant for your Zen Garden</td>
+								</tr>
+								<tr>
+									<td>Bronze Mystery Sprout</td>
+									<td>5000$</td>
+									<td>Gives you a random plant for your Zen Garden, 25% chance it is a plant that you don't have in your garden</td>
+								</tr>
+								<tr>
+									<td>Silver Mystery Sprout</td>
+									<td>7500$</td>
+									<td>Gives you a random plant for your Zen Garden, 50% chance it is a plant that you don't have in your garden</td>
+								</tr>
+								<tr>
+									<td>Gold Mystery Sprout</td>
+									<td>10000$</td>
+									<td>Gives you a random plant for your Zen Garden, guaranteed to be a plant you don't have in your garden</td>
+								</tr>
+							</table>
+							</p>
+							<div class="shots">
+								<a href="https://thomasdarkson.com/pvzplusplus/zen_garden.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/zen_garden.png" alt="Shop screenshot 1" loading="lazy"></a>
+							</div>
+						</div>
+
+						<div class="feature wide" id="feature-extended-almanac">
+							<h3>Extended Almanac</h3>
+							<div>
+								The Suburban Almanac now shows:
+								<ul>
+									<li>Plants' and zombies' health</li>
+									<li>Their special ability</li>
+									<li>Their range</li>
+								</ul>
+							</div>
+							<div class="shots">
+								<a href="https://thomasdarkson.com/pvzplusplus/almanac/1.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/almanac/1.png" alt="Extended Almanac screenshot 1" loading="lazy"></a>
+								<a href="https://thomasdarkson.com/pvzplusplus/almanac/2.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/almanac/2.png" alt="Extended Almanac screenshot 2" loading="lazy"></a>
+							</div>
+						</div>
+
+						<div class="feature wide" id="feature-limbo-page">
+							<h3>Limbo Page</h3>
+							<p>The Limbo section is available on the mini-games and survival page, containing unused mini-games and survival modes from the original game.</p>
+							<div class="shots">
+								<a href="https://thomasdarkson.com/pvzplusplus/limbo/1.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/limbo/1.png" alt="Limbo Page screenshot 1" loading="lazy"></a>
+								<a href="https://thomasdarkson.com/pvzplusplus/limbo/2.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/limbo/2.png" alt="Limbo Page screenshot 2" loading="lazy"></a>
+							</div>
+
+							<details class="achievements">
+								<summary>Click to Show More Images</summary>
+								<div class="shots">
+									<a href="https://thomasdarkson.com/pvzplusplus/limbo/3.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/limbo/3.png" alt="Limbo Page screenshot 3" loading="lazy"></a>
+									<a href="https://thomasdarkson.com/pvzplusplus/limbo/4.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/limbo/4.png" alt="Limbo Page screenshot 4" loading="lazy"></a>
+									<a href="https://thomasdarkson.com/pvzplusplus/limbo/5.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/limbo/5.png" alt="Limbo Page screenshot 5" loading="lazy"></a>
+									<a href="https://thomasdarkson.com/pvzplusplus/limbo/6.png" target="_blank" rel="noopener"><img src="https://thomasdarkson.com/pvzplusplus/limbo/6.png" alt="Limbo Page screenshot 6" loading="lazy"></a>
+								</div>
+							</details>
+						</div>
+
+					</div>
+				</section>
+
+				<section id="installation">
+					<h2>Installation</h2>
+
+					<ol class="steps">
+						<li>
+							Download the latest release.
+						</li>
+						<li>Extract the ZIP file anywhere.</li>
+						<li>Run <code>PvZ++.exe</code> (<code>PvZ++</code> on Linux).</li>
+						<li>
+							The game checks the usual Steam install locations and automatically uses
+							<code>main.pak</code> if it finds and verifies a genuine GOTY copy. If it cannot,
+							select <code>main.pak</code> from your Steam GOTY installation when prompted.<br>
+
+							If you need to select it manually, the file is usually at
+							<code>C:\Program Files (x86)\Steam\steamapps\common\Plants Vs Zombies\main.pak</code> on Windows.<br>
+							On Linux, check these common locations:
+							<ul>
+								<li><code>~/.local/share/Steam/steamapps/common/Plants Vs Zombies/main.pak</code></li>
+								<li><code>~/.steam/steam/steamapps/common/Plants Vs Zombies/main.pak</code></li>
+								<li><code>~/.var/app/com.valvesoftware.Steam/.local/share/Steam/steamapps/common/Plants Vs Zombies/main.pak</code></li>
+							</ul>
+						</li>
+						<li>Wait for the game to compile, then play.</li>
+					</ol>
+				</section>
+
+				<section id="versions">
+					<h2>All Versions</h2>
+
+					<ul class="steps">
+						<li>
+							<strong>3.0.0</strong> (latest) -
+							<a href="https://github.com/ThomasDarkson/PvZPlusPlus/releases/download/3.0.0/PvZ++3.0.0_win_amd64.zip">Download Windows x64</a> ·
+							<a href="https://github.com/ThomasDarkson/PvZPlusPlus/releases/download/3.0.0/PvZ++3.0.0_linux_amd64.zip">Download Linux x64</a> ·
+							<a href="https://github.com/ThomasDarkson/PvZPlusPlus/releases/tag/3.0.0">Release page</a>
+						</li>
+						<li>
+							2.0.1 -
+							<a href="https://github.com/ThomasDarkson/PvZPlusPlus/releases/download/2.0.1/PvZ++2.0.1_win_amd64.zip">Download Windows x64</a> ·
+							<a href="https://github.com/ThomasDarkson/PvZPlusPlus/releases/download/2.0.1/PvZ++2.0.1_linux_amd64.zip">Download Linux x64</a> ·
+							<a href="https://github.com/ThomasDarkson/PvZPlusPlus/releases/tag/2.0.1">Release page</a>
+						</li>
+						<li>
+							2.0.0 -
+							<a href="https://github.com/ThomasDarkson/PvZPlusPlus/releases/download/2.0.0/PvZ++2.0.0_win_amd64.zip">Download Windows x64</a> ·
+							<a href="https://github.com/ThomasDarkson/PvZPlusPlus/releases/download/2.0.0/PvZ++2.0.0_linux_amd64.zip">Download Linux x64</a> ·
+							<a href="https://github.com/ThomasDarkson/PvZPlusPlus/releases/tag/2.0.0">Release page</a>
+						</li>
+						<li>
+							1.0.0 -
+							<a href="https://github.com/ThomasDarkson/PvZPlusPlus/releases/download/1.0.0/PvZ++1.0.0.zip">Download Windows x64</a> ·
+							<a href="https://github.com/ThomasDarkson/PvZPlusPlus/releases/tag/1.0.0">Release page</a>
+						</li>
+					</ul>
+				</section>
+
+				<section id="changelog" class="changelog">
+					<h2>Changelog</h2>
+
+					<details open>
+						<summary>Version 3.0.0</summary>
+
+						<h3>Additions</h3>
+						<ul>
+							<li>Added 12 Cloudy Day levels and an endless Cloudy Day level
+								<ul>
+									<li>Available after beating Level 4-10</li>
+								</ul>
+							</li>
+							<li>Added R.I.P Mode
+								<ul>
+									<li>Available after beating Adventure Mode</li>
+								</ul>
+							</li>
+							<li>Added 11 gameplay modifiers (These modifiers don't affect Versus Mode and Co-op levels)
+								<ul>
+									<li><img class="cl-icon" src="https://thomasdarkson.com/pvzplusplus/changelog/zen_gardenglove.png" alt=""> <strong>Gardening Gloves</strong>: Replaces Shovel, allows you to move existing plants</li>
+									<li><strong>Sun Magnet</strong>: Collects sun automatically</li>
+									<li><strong>Fog Everywhere</strong>: Puts fog in every level, including minigames and other survival modes</li>
+									<li><strong>No Lawnmowers</strong>: Removes every lawnmower in a level, including pool cleaners and roof cleaners</li>
+									<li><strong>No Utilities</strong>: Removes Shovel, Glove, Chocolate and Butter in level</li>
+									<li><img class="cl-icon" src="https://thomasdarkson.com/pvzplusplus/changelog/chocolate.png" alt=""> <strong>Chocolate</strong>: Replaces Shovel, feed it to a plant to make it 50% faster for 4 seconds, has a 24 second recharge time</li>
+									<li><strong>No Sun Drops</strong>: Disables natural sun drops in non-night levels</li>
+									<li><strong>Butter</strong>: Stuns zombies by buttering them for 4 seconds</li>
+									<li><strong>Zombie HP Multiplier</strong>: Multiplies zombies' HP. Minimum is 1x, max is 10x <strong>(doesn't affect I, Zombie levels)</strong></li>
+									<li><strong>Zombie Speed Multiplier</strong>: Multiplies zombies' speed. Minimum is 1x, max is 10x <strong>(doesn't affect I, Zombie levels)</strong></li>
+									<li><strong>Seed Slot</strong>: Allows you to customize your seed slot count. Minimum is 6, max is the count of seed slots you normally have. This modifier won't appear unless you have at least 7 seed slots</li>
+								</ul>
+							</li>
+							<li>Added 4 achievements:
+								<ul>
+									<li><strong>Final Rest</strong>: Complete all levels in a Rest in Peace run</li>
+									<li><strong>Life Well Lived</strong>: Complete all levels in a Rest in Peace run without losing a single lawn mower</li>
+									<li><strong>You Cannot Stop Me</strong>: Beat Level 5-9 with <strong>Fog Everywhere</strong>, <strong>No Lawnmowers</strong>, <strong>No Utilities</strong>, and <strong>8</strong> seed slots</li>
+									<li><strong>Cloud Cover</strong>: Complete all 12 Cloudy Day levels</li>
+								</ul>
+							</li>
+							<li>Added <strong>full controller support</strong>
+								<ul>
+									<li>Controls can be checked by clicking Controls button in options menu</li>
+								</ul>
+							</li>
+							<li>Added fast seed-bank selection via numeric hotkeys</li>
+							<li>Added Shovel to Versus Mode</li>
+						</ul>
+
+						<h3>Changes</h3>
+						<ul>
+							<li>Garlics now can be repaired if Wall-nut First Aid is bought from Crazy Dave's shop</li>
+							<li>Icon and description is now shown on screen when you unlock an achievement</li>
+							<li>Zombie player now gets to pick first in Versus Mode</li>
+							<li><code>main.pak</code> is now automatically selected, if it cannot be found or is not from GOTY edition, the user will still be asked to select one</li>
+							<li>Update Available prompt now shows what is new</li>
+							<li>Made it so the game is not dependent on <code>dependency.pak</code> anymore</li>
+						</ul>
+
+						<h3>Fixes</h3>
+						<h4>General</h4>
+						<ul>
+							<li>Fixed an issue preventing the user from entering cheat codes like <code>future</code> and <code>mustache</code></li>
+							<li>Fixed an issue where entering Tree of Wisdom, then opening Crazy Dave's shop, then returning to the Tree of Wisdom would play the wrong music</li>
+							<li>Fixed multiple achievements not unlocking even after their conditions are met</li>
+						</ul>
+						<h4>Versus Mode</h4>
+						<ul>
+							<li>Fixed an issue where explosive and other instant-use plants would destroy gravestones</li>
+							<li>Fixed an issue where Ice-shroom would freeze gravestones</li>
+							<li>Fixed an issue where hypnotized zombies would attack gravestones</li>
+							<li>Fixed an issue where Scaredy-shroom would hide when gravestones are nearby</li>
+							<li>Fixed an issue where catapult plants would prioritize gravestones over zombies</li>
+							<li>Fixed an issue where Fume-shroom would attack through gravestones</li>
+							<li>Fixed an issue where Melon-pult splash damage would affect gravestones</li>
+							<li>Fixed an issue where Puff-shroom and Fume-shroom had extended range</li>
+							<li>Fixed an issue where Grave Buster would instantly destroy gravestones instead of playing its usual animation</li>
+							<li>Fixed an issue where Jack-in-the-Box Zombie would explode before crossing the red line</li>
+							<li>Fixed an issue where Pogo Zombie would get stuck after being summoned</li>
+						</ul>
+					</details>
+
+					<details>
+						<summary>Version 2.0.1</summary>
+
+						<h3>Additions</h3>
+						<ul>
+							<li>Added a new entry to the Report a Bug menu: <code>Also include a ZIP file of your save folder</code></li>
+						</ul>
+
+						<h3>Changes</h3>
+						<ul>
+							<li>The Limbo page is now available by default</li>
+							<li>Adjusted the entries in the options menu so they can fit the menu</li>
+							<li>Improved Crazy Dave's animations</li>
+						</ul>
+
+						<h3>Fixes</h3>
+						<ul>
+							<li>Fixed an issue where the game would freeze on levels such as 4-4, 4-5 and 5-1</li>
+							<li>Fixed an issue where the game would freeze when you click Shop in the seed selection screen</li>
+							<li>Fixed an issue where you would get softlocked in the Zen Garden tutorial</li>
+							<li>Fixed a freeze that occurred after completing Adventure Mode for the first time</li>
+							<li>Fixed an issue where achievements you didn't unlock would show up after you beat a level</li>
+							<li>Fixed an issue where in the mystery sprouts page, if Adventure Mode had not been beaten at least once, it would say Page 5 of 4</li>
+							<li>Fixed an issue where the background would appear black on the screen where a new plant is unlocked</li>
+							<li>Fixed an issue where zombie portraits would appear glitched when returning to the almanac after playing or entering a level (Linux only)</li>
+						</ul>
+					</details>
+
+					<details>
+						<summary>Version 2.0.0</summary>
+
+						<h3>Additions</h3>
+						<ul>
+							<li>Added Linux support</li>
+							<li>Added Mystery Sprouts to Crazy Dave's shop</li>
+							<li>Added support for original GOTY profiles. They're imported automatically, and the user will be asked if they want to overwrite any conflicting profiles</li>
+							<li>Added a <code>Report a bug</code> button in the Options menu</li>
+							<li>Added a press-and-hold feature to reset achievements</li>
+							<li>Added a progress counter to the Achievements menu</li>
+						</ul>
+
+						<h3>Changes</h3>
+						<ul>
+							<li>Replaced SexyAppFramework with SexierAppFramework
+								<ul>
+									<li><code>Sexy.TodLib</code> → <code>Sexier.TodLib</code></li>
+									<li><code>namespace Sexy</code> → <code>namespace Sexier</code></li>
+									<li>All functions that contain <code>sexy</code> in their name have the <code>sexy</code> part renamed to <code>sexier</code></li>
+								</ul>
+							</li>
+							<li>Changed the <code>Window size</code> option to <code>Resolution</code> and added back and forward buttons so you can switch between resolutions more easily</li>
+						</ul>
+
+						<h3>Fixes</h3>
+						<ul>
+							<li>Fixed a freeze happening on World 2 where Crazy Dave asks you to upgrade your seed slot</li>
+							<li>Fixed Gravestone's shadow in Versus Mode</li>
+							<li>Fixed Gravestone producing a brain immediately at the start of a match</li>
+							<li>Fixed a bug where you could get illegal plants in replays of levels 1-1 and 1-4</li>
+							<li>Reduced overall memory usage</li>
+						</ul>
+					</details>
+				</section>
+
+				<section id="compiling">
+					<h2>Compiling</h2>
+
+					<i class="compiling"><a href="compiling.html">Please check this section if you want to compile PvZ Plus Plus itself</a></i>
+				</section>
+
+				<section id="credits">
+					<h2>Credits</h2>
+
+					<div class="credits">
+						<strong>
+							<a href="https://thomasdarkson.com">Thomas Darkson</a>
+						</strong>
+						- Creator of PvZ Plus Plus<br>
+
+						<strong>
+							<a href="https://github.com/InLiothixi">InLiothixi</a>
+						</strong>
+						- Made stabledecompile, PvZ Plus Plus wouldn't be possible without it<br>
+
+						<strong>
+							<a href="https://www.ea.com/ea-studios/popcap">PopCap Games</a>
+						</strong>
+						- Made Plants vs. Zombies. The game's code and assets belong to EA and PopCap Games.<br>
+
+						<strong>
+							<a href="https://github.com/HenryJk/PvZWidescreen">
+								PvZWidescreen
+							</a>
+						</strong>
+						- Some of the widescreen assets were taken from this mod<br>
+
+						<strong>
+							That_one_Zombie
+							(<a href="https://www.youtube.com/@that_one_zombie-c1i">YouTube</a>)
+							(<a href="https://www.reddit.com/user/That_one_guy-n/">Reddit</a>)
+						</strong>
+						- Created the logo for update 3.0.0<br>
+
+						<strong>
+							<a href="https://haxe.org">Haxe</a> and <a href="https://www.openfl.org/">OpenFL</a>
+						</strong>
+						- PvZ Plus Plus's code is written in Haxe and uses OpenFL to render the game
+					</div>
+				</section>
+
+			</main>
+		</div>
+
+		<a class="btn to-top" id="to-top" href="#" aria-label="Back to top">Back to top</a>
+
+		<dialog class="gallery" id="gallery">
+			<div class="g-head">
+				<div class="g-title" id="gallery-title"></div>
+				<button type="button" class="g-x" aria-label="Close" id="gallery-close">&#10005;</button>
+			</div>
+			<div class="zoom-view" id="zoom-view">
+				<img id="gallery-image" src="data:," alt="" draggable="false">
+				<video id="gallery-video" controls playsinline loop preload="metadata" hidden></video>
+			</div>
+			<div class="zoom-bar">
+				<button type="button" id="zoom-out" aria-label="Zoom out">&minus;</button>
+				<span id="zoom-level">100%</span>
+				<button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+				<button type="button" id="zoom-reset">Reset</button>
+			</div>
+			<div class="gallery-bar">
+				<button type="button" id="gallery-prev">&lt; Previous</button>
+				<span id="gallery-count"></span>
+				<button type="button" id="gallery-next">Next &gt;</button>
+			</div>
+		</dialog>
+
+		<script>
+			(function() {
+				var latest = document.querySelector('#changelog details');
+				var target = document.getElementById('latest-changes');
+				if (!latest || !target) return;
+				var copy = latest.cloneNode(true);
+				copy.open = false;
+				var summary = copy.querySelector('summary');
+				summary.textContent = "What's new in " + summary.textContent.trim().replace('Version', '');
+				target.appendChild(copy);
+			})();
+		</script>
+
+		<script>
+			document.querySelectorAll('a[href^="http"]').forEach(function(a) {
+				a.target = '_blank';
+				a.rel = 'noopener';
+			});
+		</script>
+
+		<script>
+			(function() {
+				var gallery = document.getElementById('gallery');
+				var image = document.getElementById('gallery-image');
+				var video = document.getElementById('gallery-video');
+				var media = image;
+
+				function isVideo(href) {
+					return /\.(mp4|webm|ogv|m4v|mov)(\?|#|$)/i.test(href);
+				}
+				var title = document.getElementById('gallery-title');
+				var count = document.getElementById('gallery-count');
+				var prev = document.getElementById('gallery-prev');
+				var next = document.getElementById('gallery-next');
+				var links = [];
+				var current = 0;
+
+				function show(i) {
+					current = (i + links.length) % links.length;
+					var link = links[current],
+						thumb = link.querySelector('img'),
+						label = thumb ? thumb.alt : (link.getAttribute('aria-label') || '');
+					if (isVideo(link.href)) {
+						image.hidden = true;
+						video.hidden = false;
+						media = video;
+						video.setAttribute('aria-label', label);
+						video.src = link.href;
+						var pr = video.play();
+						if (pr && pr.catch) pr.catch(function() {});
+					} else {
+						video.pause();
+						video.removeAttribute('src');
+						video.load();
+						video.hidden = true;
+						image.hidden = false;
+						media = image;
+						image.src = link.href;
+						image.alt = label;
+					}
+					count.textContent = (current + 1) + ' / ' + links.length;
+					prev.disabled = next.disabled = links.length < 2;
+				}
+				document.querySelectorAll('.shots a').forEach(function(link) {
+					link.addEventListener('click', function(e) {
+						if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+						e.preventDefault();
+						var feature = link.closest('.feature');
+						links = Array.from(feature.querySelectorAll('.shots a'));
+						title.textContent = feature.querySelector('h3').textContent;
+						show(links.indexOf(link));
+						thumbs.forEach(function(v) {
+							v.pause();
+						});
+						gallery.showModal();
+						layout();
+					});
+				});
+				var thumbs = Array.from(document.querySelectorAll('.shots video'));
+				thumbs.forEach(function(v) {
+					v.muted = true;
+					v.loop = true;
+					v.autoplay = true;
+					v.playsInline = true;
+					v.preload = 'auto';
+				});
+				if ('IntersectionObserver' in window) {
+					var io = new IntersectionObserver(function(entries) {
+						entries.forEach(function(en) {
+							var v = en.target;
+							if (en.isIntersecting && !gallery.open) {
+								var pr = v.play();
+								if (pr && pr.catch) pr.catch(function() {});
+							} else v.pause();
+						});
+					}, {
+						rootMargin: '100px'
+					});
+					thumbs.forEach(function(v) {
+						io.observe(v);
+					});
+					gallery.addEventListener('close', function() {
+						thumbs.forEach(function(v) {
+							var r = v.getBoundingClientRect();
+							if (r.bottom > -100 && r.top < innerHeight + 100) v.play().catch(function() {});
+						});
+					});
+				} else thumbs.forEach(function(v) {
+					v.play().catch(function() {});
+				});
+				var view = document.getElementById('zoom-view');
+				var level = document.getElementById('zoom-level');
+				var scale = 1,
+					MIN = 0.5,
+					MAX = 3;
+				var BASE_W = 1280;
+
+				function chrome() {
+					var cs = getComputedStyle(gallery);
+					var w = ['borderLeftWidth', 'borderRightWidth', 'paddingLeft', 'paddingRight'].reduce(function(n, k) {
+						return n + (parseFloat(cs[k]) || 0);
+					}, 0);
+					var h = gallery.offsetHeight - view.offsetHeight;
+					return {
+						w: w,
+						h: h > 0 ? h : 210
+					};
+				}
+
+				function layout() {
+					var nw = media === video ? video.videoWidth : image.naturalWidth,
+						nh = media === video ? video.videoHeight : image.naturalHeight;
+					if (!gallery.open || !nw) return;
+					var ratio = nw / nh;
+					var c = chrome();
+					var maxW = window.innerWidth * 0.96 - c.w;
+					var maxH = window.innerHeight * 0.96 - c.h;
+					var w = Math.min(BASE_W * scale, maxW, maxH * ratio);
+					media.style.width = w + 'px';
+					media.style.height = (w / ratio) + 'px';
+					gallery.style.width = (w + c.w) + 'px';
+					level.textContent = Math.round(scale * 100) + '%';
+					view.classList.toggle('zoomed', scale > 1);
+				}
+
+				function zoomAt(newScale) {
+					scale = Math.max(MIN, Math.min(MAX, newScale));
+					layout();
+				}
+
+				function resetZoom() {
+					zoomAt(1);
+				}
+				image.addEventListener('load', layout);
+				video.addEventListener('loadedmetadata', layout);
+				gallery.addEventListener('close', function() {
+					video.pause();
+				});
+				window.addEventListener('resize', layout);
+				view.addEventListener('wheel', function(e) {
+					e.preventDefault();
+					zoomAt(scale * (e.deltaY < 0 ? 1.15 : 1 / 1.15));
+				}, {
+					passive: false
+				});
+				view.addEventListener('click', function(e) {
+					if (e.target === video) return;
+					if (scale > 1) resetZoom();
+					else zoomAt(1.75);
+				});
+				document.getElementById('zoom-in').addEventListener('click', function() {
+					zoomAt(scale * 1.25);
+				});
+				document.getElementById('zoom-out').addEventListener('click', function() {
+					zoomAt(scale / 1.25);
+				});
+				document.getElementById('zoom-reset').addEventListener('click', resetZoom);
+				prev.addEventListener('click', function() {
+					show(current - 1);
+				});
+				next.addEventListener('click', function() {
+					show(current + 1);
+				});
+				document.getElementById('gallery-close').addEventListener('click', function() {
+					gallery.close();
+				});
+				gallery.addEventListener('click', function(e) {
+					if (e.target === gallery) gallery.close();
+				});
+				gallery.addEventListener('keydown', function(e) {
+					if (e.key === 'ArrowLeft') show(current - 1);
+					if (e.key === 'ArrowRight') show(current + 1);
+					if (e.key === '+' || e.key === '=') zoomAt(scale * 1.25);
+					if (e.key === '-') zoomAt(scale / 1.25);
+					if (e.key === '0') resetZoom();
+				});
+			})();
+		</script>
+
+		<script>
+			(function() {
+				var top = document.getElementById('to-top');
+
+				function update() {
+					top.classList.toggle('show', window.scrollY > 600);
+				}
+				window.addEventListener('scroll', update, {
+					passive: true
+				});
+				update();
+			})();
+		</script>
+
+		<script>
+			(function() {
+				var box = document.getElementById('ctrl-viewer');
+				if (!box) return;
+				var img = document.getElementById('ctrl-img');
+				var pad = 'xbox',
+					scheme = 'one-player';
+				var padNames = {
+					xbox: 'Xbox',
+					playstation: 'PlayStation'
+				};
+				var files = {
+					'one-player': 'oneplayer',
+					'versus': 'versus',
+					'co-op': 'coop',
+					'player-two': 'twoplayers'
+				};
+				var schemeNames = {
+					'one-player': 'One Player',
+					'versus': 'Versus',
+					'co-op': 'Co-op',
+					'player-two': 'Player Two'
+				};
+
+				function update() {
+					img.src = 'assets/controls/controls_help_' + pad + '_' + files[scheme] + '.png';
+					img.alt = padNames[pad] + ' controller, ' + schemeNames[scheme] + ' controls';
+					box.querySelectorAll('button').forEach(function(b) {
+						var on = b.dataset.pad === pad || b.dataset.scheme === scheme;
+						b.classList.toggle('active', on);
+						b.setAttribute('aria-pressed', on);
+					});
+				}
+				box.addEventListener('click', function(e) {
+					var b = e.target.closest('button');
+					if (!b) return;
+					if (b.dataset.pad) pad = b.dataset.pad;
+					if (b.dataset.scheme) scheme = b.dataset.scheme;
+					update();
+				});
+				update();
+			})();
+		</script>
+		<script src="download-counter.js" defer></script>
+		<script src="idle-zombies.js" defer></script>
+		<script src="easter-egg.js" defer></script>
+	</body>
 </html>
