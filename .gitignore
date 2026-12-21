@@ -1,2 +1,4 @@
 .wrangler/
 .dev.vars
+*.mp4
+*.gif
