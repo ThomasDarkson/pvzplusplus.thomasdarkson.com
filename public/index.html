@@ -305,6 +305,31 @@
 				color: var(--btn-hover)
 			}
 
+.recommended {
+				margin-bottom: 18px
+			}
+
+			.recommended[hidden] {
+				display: none
+			}
+
+			.recommended h3 {
+				color: var(--gold)
+			}
+
+			.download-platforms {
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: center;
+				gap: 14px 40px;
+				margin-bottom: 12px
+			}
+
+			.edition-note {
+				font-size: .9em;
+				color: var(--dim)
+			}
+
 			.download-count {
 				display: flex;
 				flex-direction: column;
@@ -707,6 +732,10 @@
 					width: 100%
 				}
 
+				.download-platform {
+					width: 100%
+				}
+
 				.download {
 					padding: 2px 0 0;
 					border-width: 26px 30px 30px 28px;
@@ -845,17 +874,42 @@
 				</section>
 
 				<div class="download">
-					<h2>Download Plants vs. Zombies Plus Plus 3.0.0</h2>
+					<h2>Download Plants vs. Zombies Plus Plus 3.0.1</h2>
+
+					<div class="recommended" id="recommended" hidden>
+						<h3>Recommended for your system</h3>
+						<div class="download-buttons">
+							<a id="recommended-link">
+								<button id="recommended-button"></button>
+							</a>
+
+						</div>
+					</div>
+
+					<div class="download-platforms">
+						<div class="download-platform">
+							<h3>Windows x64</h3>
+							<div class="download-buttons">
+								<a href="https://github.com/ThomasDarkson/PvZPlusPlus/releases/download/3.0.1/PvZ++3.0.1_win_amd64.zip">
+									<button>Download</button>
+								</a>
+
+							</div>
+						</div>
+
+						<div class="download-platform">
+							<h3>Linux x64</h3>
+							<div class="download-buttons">
+								<a href="https://github.com/ThomasDarkson/PvZPlusPlus/releases/download/3.0.1/PvZ++3.0.1_linux_amd64.zip">
+									<button>Download</button>
+								</a>
+
+							</div>
+						</div>
+					</div>
+
 
 					<div class="download-buttons">
-						<a href="https://github.com/ThomasDarkson/PvZPlusPlus/releases/download/3.0.0/PvZ++3.0.0_win_amd64.zip">
-							<button>Download (Windows x64)</button>
-						</a>
-
-						<a href="https://github.com/ThomasDarkson/PvZPlusPlus/releases/download/3.0.0/PvZ++3.0.0_linux_amd64.zip">
-							<button>Download (Linux x64)</button>
-						</a>
-
 						<a href="https://github.com/ThomasDarkson/PvZPlusPlus">
 							<button>Source Code</button>
 						</a>
@@ -867,19 +921,27 @@
 							<li>Windows 10 x64 or Windows 11 or Linux x64 <strong>with glibc 2.27 or higher</strong></li>
 							<li>Any GPU that supports DirectX 11 (or OpenGL on Linux)</li>
 							<li>
-								<strong>Legal copy of
-									<a href="https://store.steampowered.com/app/3590/Plants_vs_Zombies_GOTY_Edition/" target="_blank" rel="noopener">Plants vs. Zombies GOTY Edition</a>
-									on Steam</strong>
+								<strong>Legal copy of Plants vs. Zombies GOTY Edition
+									on <a href="https://store.steampowered.com/app/3590/Plants_vs_Zombies_GOTY_Edition/" target="_blank" rel="noopener">Steam</a> or the <a href="https://www.ea.com/games/plants-vs-zombies/plants-vs-zombies" target="_blank" rel="noopener">EA App</a></strong>
 							</li>
 						</ul>
 					</div>
 
 					<div class="notice">
 						<strong>Important:</strong>
-						You must own Plants vs. Zombies GOTY Edition on Steam.
-						Other editions are not supported. The game automatically checks the usual Steam install locations
+						You must own Plants vs. Zombies GOTY Edition on Steam or the EA App.
+						Other editions are not supported. The game automatically checks the usual Steam and EA App install locations
 						for a genuine GOTY <code>main.pak</code>. It will ask you to select the file only if it cannot find
 						and verify one.
+					</div>
+
+					<div class="notice">
+						<strong>Antivirus warning:</strong>
+						Some antiviruses may flag PvZ Plus Plus as a threat (for example, <code>Trojan:Script/Wacatac.C!ml</code>).
+						This is a <strong>100% false-positive</strong>: PvZ Plus Plus is <strong>100% safe</strong> and it doesn't run any malicious code.
+						Only download it from this page or the
+						<a href="https://github.com/ThomasDarkson/PvZPlusPlus/releases" target="_blank" rel="noopener">official GitHub releases</a>.
+						The source code is public and can be found <a href="https://github.com/ThomasDarkson/PvZPlusPlus" target="_blank" rel="noopener">here</a> if you want to check it.
 					</div>
 
 					<div id="latest-changes" class="changelog"></div>
@@ -1281,6 +1343,7 @@
 									<li>Plants' and zombies' health</li>
 									<li>Their special ability</li>
 									<li>Their range</li>
+									<li>Zombies' Garlic Bite Damage</li>
 								</ul>
 							</div>
 							<div class="shots">
@@ -1321,12 +1384,12 @@
 						<li>Extract the ZIP file anywhere.</li>
 						<li>Run <code>PvZ++.exe</code> (<code>PvZ++</code> on Linux).</li>
 						<li>
-							The game checks the usual Steam install locations and automatically uses
+							The game checks the usual Steam and EA App install locations and automatically uses
 							<code>main.pak</code> if it finds and verifies a genuine GOTY copy. If it cannot,
-							select <code>main.pak</code> from your Steam GOTY installation when prompted.<br>
+							select <code>main.pak</code> from your GOTY installation when prompted.<br>
 
-							If you need to select it manually, the file is usually at
-							<code>C:\Program Files (x86)\Steam\steamapps\common\Plants Vs Zombies\main.pak</code> on Windows.<br>
+							If you need to select it manually, the Steam version of the file is usually at
+							<code>C:\Program Files (x86)\Steam\steamapps\common\Plants Vs Zombies\main.pak</code> on Windows.<br> The EA App version is usually at <code>C:\Program Files\EA Games\Plants vs. Zombies\Plants vs. Zombies EN\main.pak</code>.<br>
 							On Linux, check these common locations:
 							<ul>
 								<li><code>~/.local/share/Steam/steamapps/common/Plants Vs Zombies/main.pak</code></li>
@@ -1343,7 +1406,13 @@
 
 					<ul class="steps">
 						<li>
-							<strong>3.0.0</strong> (latest) -
+							<strong>3.0.1</strong> (latest) -
+							<a href="https://github.com/ThomasDarkson/PvZPlusPlus/releases/download/3.0.1/PvZ++3.0.1_win_amd64.zip">Download Windows x64</a> ·
+							<a href="https://github.com/ThomasDarkson/PvZPlusPlus/releases/download/3.0.1/PvZ++3.0.1_linux_amd64.zip">Download Linux x64</a> ·
+							<a href="https://github.com/ThomasDarkson/PvZPlusPlus/releases/tag/3.0.1">Release page</a>
+						</li>
+						<li>
+							3.0.0 -
 							<a href="https://github.com/ThomasDarkson/PvZPlusPlus/releases/download/3.0.0/PvZ++3.0.0_win_amd64.zip">Download Windows x64</a> ·
 							<a href="https://github.com/ThomasDarkson/PvZPlusPlus/releases/download/3.0.0/PvZ++3.0.0_linux_amd64.zip">Download Linux x64</a> ·
 							<a href="https://github.com/ThomasDarkson/PvZPlusPlus/releases/tag/3.0.0">Release page</a>
@@ -1372,6 +1441,25 @@
 					<h2>Changelog</h2>
 
 					<details open>
+						<summary>Version 3.0.1</summary>
+
+						<h3>Additions</h3>
+						<ul>
+							<li>Added EA App GOTY support, the game now can see the EA App version of GOTY edition</li>
+						</ul>
+
+						<h3>Changes</h3>
+						<ul>
+							<li>Zombies now have a <strong>Garlic Bite Damage</strong> entry in the Almanac</li>
+						</ul>
+
+						<h3>Fixes</h3>
+						<ul>
+							<li>Fixed a crash at the title screen when the user has no save files</li>
+						</ul>
+					</details>
+
+					<details>
 						<summary>Version 3.0.0</summary>
 
 						<h3>Additions</h3>
@@ -1594,10 +1682,25 @@
 				var target = document.getElementById('latest-changes');
 				if (!latest || !target) return;
 				var copy = latest.cloneNode(true);
-				copy.open = false;
+				copy.open = true;
 				var summary = copy.querySelector('summary');
 				summary.textContent = "What's new in " + summary.textContent.trim().replace('Version', '');
 				target.appendChild(copy);
+			})();
+		</script>
+
+		<script>
+			(function() {
+				var ua = navigator.userAgent;
+				if (/Android|CrOS|Mobile|aarch64|arm/i.test(ua)) return;
+				var os = /Windows NT 1\d/.test(ua) ? 'win' : /Linux x86_64/.test(ua) ? 'linux' : null;
+				if (!os) return;
+				var link = document.querySelector('.download-platforms a[href$="' + os + '_amd64.zip"]');
+				if (!link) return;
+				document.getElementById('recommended-link').href = link.href;
+				var name = os === 'win' ? 'Windows x64' : 'Linux x64';
+				document.getElementById('recommended-button').textContent = 'Download (' + name + ')';
+				document.getElementById('recommended').hidden = false;
 			})();
 		</script>
 
